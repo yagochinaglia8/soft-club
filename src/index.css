@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    font-weight: 400;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-normal tracking-tight;
+  }
+  ::selection {
+    @apply bg-blush text-ink;
+  }
+}
+
+@layer components {
+  .container-soft {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-4xl border border-white/70 bg-white/70 shadow-soft backdrop-blur-xl;
+  }
+  .glass {
+    @apply border border-white/60 bg-white/40 backdrop-blur-xl;
+  }
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-white/60 px-4 py-1.5 text-sm text-muted backdrop-blur;
+  }
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.2em] text-muted;
+  }
+  .dot-grid {
+    background-image: radial-gradient(rgba(31, 26, 36, 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
