@@ -3,33 +3,32 @@ import { FunnelLayout } from "@/components/layout/FunnelLayout";
 import { Button, Arrow } from "@/components/ui/Button";
 import { Blob } from "@/components/ui/Blob";
 import { Sparkle } from "@/components/ui/Sparkle";
-import { ORDER_BUMP, planById } from "@/data/plans";
-
-const NEXT = [
-  "Check your inbox — your login link is on its way.",
-  "Open today’s ritual. It takes less than 15 minutes.",
-  "Come back tomorrow. Your plan adapts as you go.",
-];
+import { Accent } from "@/components/ui/Accent";
+import { fmt, useI18n } from "@/i18n";
 
 export default function Welcome() {
+  const { t, locale } = useI18n();
   const { state } = useFunnel();
-  const plan = planById(state.plan);
+  const planName = locale === "de" ? t.pricing.plans[state.plan].name : t.pricing.plans[state.plan].name.toLowerCase();
 
   return (
     <FunnelLayout>
-      <div className="animate-fade-up text-center">
+      <div className="stagger text-center">
         <div className="relative mx-auto h-56 w-56">
-          <Blob tone="rose" shape="lotus" blur={7} className="absolute inset-0 animate-breathe" />
-          <Sparkle className="absolute right-6 top-6 h-8 w-8 text-white" />
+          <Blob tone="rose" shape="lotus" blur={6} className="absolute inset-0 animate-breathe" />
+          <Sparkle className="absolute right-6 top-6 h-8 w-8 animate-spin text-white [animation-duration:8s]" />
         </div>
-        <h1 className="mt-4 text-4xl sm:text-5xl">Welcome to the club{state.name ? `, ${state.name}` : ""}</h1>
+        <h1 className="mt-4 text-4xl sm:text-5xl">
+          <Accent>{t.welcome.title}</Accent>
+          {state.name ? `, ${state.name}` : ""}
+        </h1>
         <p className="mx-auto mt-4 max-w-md text-muted">
-          Your 7-Day Soft Reset has started. After that, you’re on the {plan.name.toLowerCase()} plan.
-          {state.orderBump && ` Your ${ORDER_BUMP.name} is in your library.`}
+          {fmt(t.welcome.text, { plan: planName })}
+          {state.orderBump && ` ${fmt(t.welcome.bump, { name: t.offerNames.bump })}`}
         </p>
 
         <ol className="mx-auto mt-10 max-w-md space-y-3 text-left">
-          {NEXT.map((n, i) => (
+          {t.welcome.next.map((n, i) => (
             <li key={n} className="flex items-start gap-4 rounded-3xl bg-white/80 p-5">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-lavender text-sm">{i + 1}</span>
               <span className="text-[15px]">{n}</span>
@@ -38,7 +37,7 @@ export default function Welcome() {
         </ol>
 
         <Button to="/app" className="mt-10">
-          Open my Soft Club <Arrow />
+          {t.welcome.cta} <Arrow />
         </Button>
       </div>
     </FunnelLayout>

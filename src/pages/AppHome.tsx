@@ -7,12 +7,15 @@ import { StatCard, Bars, Wave } from "@/components/dashboard/StatCard";
 import { ProgramCard } from "@/components/dashboard/ProgramCard";
 import { RhythmGauge } from "@/components/dashboard/RhythmGauge";
 import { buildPlan } from "@/lib/plan";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { fmt, useI18n } from "@/i18n";
 
-const TABS = ["Today", "Program", "Progress", "Circle"];
 
 /** Member area — demo of the mini-SaaS experience. */
 export default function AppHome() {
+  const { t } = useI18n();
   const { state } = useFunnel();
+  const TABS = t.app.tabs;
   const plan = buildPlan(state.answers);
   const [done, setDone] = useState<string[]>([]);
   const [tab, setTab] = useState(0);
@@ -20,7 +23,7 @@ export default function AppHome() {
   const toggle = (id: string) => setDone((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
   const progress = Math.round((done.length / plan.focus.length) * 100);
   const hour = new Date().getHours();
-  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const greeting = hour < 12 ? t.appHome.morning : hour < 18 ? t.appHome.afternoon : t.appHome.evening;
 
   return (
     <div className="min-h-screen bg-shell/70">
@@ -38,9 +41,12 @@ export default function AppHome() {
               </button>
             ))}
           </nav>
+          <div className="flex items-center gap-2">
+          <LanguageSwitcher className="hidden sm:block" />
           <span className="grid h-9 w-9 place-items-center rounded-full bg-blush text-sm">
             {(state.name || "S").charAt(0).toUpperCase()}
           </span>
+          </div>
         </div>
       </header>
 
@@ -48,14 +54,14 @@ export default function AppHome() {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm text-muted">{greeting}</p>
-            <h1 className="text-4xl sm:text-5xl">{state.name || "Welcome"}</h1>
+            <h1 className="text-4xl sm:text-5xl">{state.name || t.appHome.welcome}</h1>
           </div>
-          <span className="pill w-fit">Day 3 of your Soft Reset</span>
+          <span className="pill w-fit">{t.appHome.day}</span>
         </div>
 
         {tab !== 0 && (
           <div className="card mt-8 p-10 text-center text-muted">
-            “{TABS[tab]}” is coming soon in this MVP. ✨
+            {fmt(t.appHome.soon, { tab: TABS[tab] })} ✨
           </div>
         )}
 
@@ -69,8 +75,8 @@ export default function AppHome() {
               {/* Today's rituals */}
               <section className="card p-6">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-2xl">Today’s rituals</h2>
-                  <span className="text-sm text-muted">{progress}% done</span>
+                  <h2 className="text-2xl">{t.appHome.rituals}</h2>
+                  <span className="text-sm text-muted">{fmt(t.appHome.done, { value: progress })}</span>
                 </div>
                 <div className="mt-2 h-1.5 rounded-full bg-line">
                   <div
@@ -93,9 +99,9 @@ export default function AppHome() {
                             <Blob tone={p.tone} shape={p.shape} blur={8} className="absolute inset-0 h-full w-full" />
                           </span>
                           <span className="flex-1">
-                            <span className={`block ${isDone ? "text-muted line-through" : ""}`}>{p.ritual}</span>
+                            <span className={`block ${isDone ? "text-muted line-through" : ""}`}>{t.pillars.items[p.id].ritual}</span>
                             <span className="text-xs text-muted">
-                              {p.name} · {p.minutes} min
+                              {t.pillars.items[p.id].name} · {p.minutes} min
                             </span>
                           </span>
                           <span
@@ -120,22 +126,22 @@ export default function AppHome() {
                   blur={7}
                   className="absolute inset-x-0 top-8 mx-auto h-60 w-60 animate-breathe"
                 />
-                <p className="relative text-sm">Soft Score</p>
+                <p className="relative text-sm">{t.appHome.score}</p>
                 <div className="absolute inset-x-0 bottom-6 text-center">
                   <p className="text-6xl">{Math.min(99, plan.softScore + done.length * 2)}</p>
-                  <p className="text-xs text-ink/60">+{done.length * 2} today · goal {plan.potential}</p>
+                  <p className="text-xs text-ink/60">{fmt(t.appHome.scoreMeta, { value: done.length * 2, goal: plan.potential })}</p>
                 </div>
               </section>
             </div>
 
             <div className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
-              <StatCard label="Calm minutes" value="23" unit="min">
+              <StatCard label={t.app.calm} value="23" unit="min">
                 <Bars values={[30, 45, 25, 60, 40, 70, 90, 55, 65, 80]} />
               </StatCard>
-              <StatCard label="Sleep score" value="84" unit="/100">
+              <StatCard label={t.app.sleep} value="84" unit="/100">
                 <Wave color="text-lilac" />
               </StatCard>
-              <StatCard label="Energy" value="76" unit="%">
+              <StatCard label={t.appHome.energy} value="76" unit="%">
                 <Wave />
               </StatCard>
               <div className="rounded-3xl bg-white p-4 shadow-sm">
@@ -143,13 +149,13 @@ export default function AppHome() {
               </div>
             </div>
 
-            <h2 className="mt-12 text-2xl">Your programs</h2>
+            <h2 className="mt-12 text-2xl">{t.appHome.programs}</h2>
             <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-              <ProgramCard title="Morning Glow" progress="3 / 5" tone="rose" shape="lotus" />
-              <ProgramCard title="Deep Rest" progress="1 / 5" tone="lilac" shape="wave" />
-              <ProgramCard title="Soft Strength" progress="0 / 5" tone="sage" shape="peak" />
-              <ProgramCard title="Inner Balance" progress="Opens soon" tone="peach" shape="orb" locked />
-              <ProgramCard title="Radiant Energy" progress="Opens soon" tone="butter" shape="peak" locked />
+              <ProgramCard title={t.app.programs.morning} progress="3 / 5" tone="rose" shape="lotus" />
+              <ProgramCard title={t.app.programs.rest} progress="1 / 5" tone="lilac" shape="wave" />
+              <ProgramCard title={t.app.programs.strength} progress="0 / 5" tone="sage" shape="peak" />
+              <ProgramCard title={t.app.programs.balance} progress={t.app.opensSoon} tone="peach" shape="orb" locked />
+              <ProgramCard title={t.app.programs.radiant} progress={t.app.opensSoon} tone="butter" shape="peak" locked />
             </div>
           </>
         )}

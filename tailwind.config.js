@@ -42,11 +42,37 @@ export default {
           from: { opacity: "0", transform: "translateY(16px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+        pop: {
+          from: { opacity: "0", transform: "translateY(-6px) scale(.97)" },
+          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        shine: {
+          "0%": { transform: "translateX(-120%) skewX(-20deg)" },
+          "60%, 100%": { transform: "translateX(220%) skewX(-20deg)" },
+        },
+        kenburns: {
+          "0%": { transform: "scale(1)" },
+          "100%": { transform: "scale(1.08)" },
+        },
+        drift: {
+          "0%, 100%": { transform: "translate(0, 0) rotate(0deg)" },
+          "33%": { transform: "translate(18px, -12px) rotate(6deg)" },
+          "66%": { transform: "translate(-12px, 10px) rotate(-4deg)" },
+        },
       },
       animation: {
         float: "float 9s ease-in-out infinite",
         breathe: "breathe 8s ease-in-out infinite",
-        "fade-up": "fadeUp .6s ease-out both",
+        "fade-up": "fadeUp .7s cubic-bezier(.2,.7,.2,1) both",
+        marquee: "marquee 38s linear infinite",
+        pop: "pop .18s ease-out both",
+        shine: "shine 3.6s ease-in-out infinite",
+        kenburns: "kenburns 14s ease-out both",
+        drift: "drift 18s ease-in-out infinite",
       },
     },
   },

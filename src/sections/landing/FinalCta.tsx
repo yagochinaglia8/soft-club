@@ -1,20 +1,27 @@
-import { Blob } from "@/components/ui/Blob";
+import { Photo } from "@/components/ui/Media";
 import { Button, Arrow } from "@/components/ui/Button";
+import { Accent } from "@/components/ui/Accent";
+import { Reveal } from "@/lib/motion";
+import { useI18n } from "@/i18n";
 
 export function FinalCta() {
+  const { t } = useI18n();
   return (
     <section className="pb-24">
       <div className="container-soft">
-        <div className="relative overflow-hidden rounded-5xl bg-gradient-to-r from-shell via-lavender/60 to-blush px-8 py-16 sm:px-14">
-          <Blob tone="rose" shape="lotus" blur={7} className="absolute -right-10 -top-6 h-80 w-80 opacity-90 sm:right-10" />
-          <div className="relative max-w-lg">
-            <h2 className="text-4xl leading-[1.05] sm:text-5xl">Your softest chapter starts today</h2>
-            <p className="mt-4 text-[15px] text-muted">Two minutes to your personal plan. No card needed for the quiz.</p>
-            <Button to="/quiz" className="mt-8">
-              Find my Soft Plan <Arrow />
+        <Reveal className="grain relative overflow-hidden rounded-[2.75rem]">
+          <Photo file="cta.jpg" ratio="16:9" tone="lilac" className="absolute inset-0" label=" " bare />
+          <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/85 to-cream/10" />
+          <div className="relative max-w-lg px-8 py-20 sm:px-14 sm:py-24">
+            <h2 className="text-4xl leading-[1.05] [text-wrap:balance] sm:text-5xl">
+              <Accent>{t.finalCta.title}</Accent>
+            </h2>
+            <p className="mt-4 text-[15px] text-muted">{t.finalCta.text}</p>
+            <Button to="/quiz" className="mt-8 !px-8 !py-4 text-base">
+              {t.finalCta.cta} <Arrow />
             </Button>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

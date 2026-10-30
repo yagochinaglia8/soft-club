@@ -7,9 +7,9 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-ink text-cream hover:bg-ink/85 hover:shadow-glow",
-  ghost: "border border-ink/15 bg-white/50 text-ink hover:bg-white",
-  soft: "bg-blush text-ink hover:bg-rose/60",
+  primary: "btn-shine bg-ink text-cream hover:-translate-y-0.5 hover:bg-ink/90 hover:shadow-glow active:translate-y-0",
+  ghost: "border border-ink/15 bg-white/50 text-ink hover:-translate-y-0.5 hover:bg-white",
+  soft: "bg-blush text-ink hover:-translate-y-0.5 hover:bg-rose/60",
 };
 
 type Props = {

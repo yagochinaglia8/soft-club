@@ -1,35 +1,42 @@
 import { PILLARS } from "@/data/pillars";
 import { Blob } from "@/components/ui/Blob";
+import { Photo } from "@/components/ui/Media";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal } from "@/lib/motion";
+import { useI18n } from "@/i18n";
 
 export function Pillars() {
+  const { t } = useI18n();
   return (
-    <section id="pillars" className="scroll-mt-24 bg-shell/60 py-24">
+    <section id="pillars" className="scroll-mt-24 bg-shell/60 py-24 lg:py-32">
       <div className="container-soft">
         <SectionHeading
-          eyebrow="Six pillars"
-          title={
-            <>
-              More than skin.
-              <br /> The whole you.
-            </>
-          }
-          aside="Ageing touches everything — so Soft Club does too. Your plan focuses on the three pillars that matter most to you right now."
+          eyebrow={t.pillars.eyebrow}
+          title1={t.pillars.title1}
+          title2={t.pillars.title2}
+          aside={t.pillars.aside}
         />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {PILLARS.map((p) => (
-            <article key={p.id} className="card group relative overflow-hidden p-7">
-              <Blob
-                tone={p.tone}
-                shape={p.shape}
-                blur={7}
-                className="absolute -right-10 -top-10 h-48 w-48 transition-transform duration-700 group-hover:scale-110"
-              />
-              <p className="relative text-xs uppercase tracking-[0.18em] text-muted">{p.short}</p>
-              <h3 className="relative mt-24 text-2xl">{p.name}</h3>
-              <p className="relative mt-2 text-[15px] leading-relaxed text-muted">{p.description}</p>
-            </article>
-          ))}
+          {PILLARS.map((p, i) => {
+            const copy = t.pillars.items[p.id];
+            return (
+              <Reveal key={p.id} delay={(i % 3) * 110}>
+                <article className="card group relative h-full overflow-hidden p-3 transition-transform duration-500 hover:-translate-y-1.5">
+                  <div className="relative">
+                    <Photo file={p.image} ratio="4:3" tone={p.tone} className="aspect-[4/3] rounded-[1.6rem]" />
+                    <div className="absolute -bottom-6 right-5 h-16 w-16 rounded-full bg-white/90 p-2 shadow-soft backdrop-blur">
+                      <Blob tone={p.tone} shape={p.shape} blur={4} className="h-full w-full transition-transform duration-700 group-hover:rotate-12 group-hover:scale-110" />
+                    </div>
+                  </div>
+                  <div className="p-5 pt-6">
+                    <p className="text-xs uppercase tracking-[0.18em] text-muted">{copy.short}</p>
+                    <h3 className="mt-2 text-2xl">{copy.name}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-muted">{copy.description}</p>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

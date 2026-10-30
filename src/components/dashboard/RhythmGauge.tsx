@@ -1,5 +1,8 @@
+import { useI18n } from "@/i18n";
+
 /** Half-circle gauge showing weekly practice rhythm. */
 export function RhythmGauge({ value, max = 7 }: { value: number; max?: number }) {
+  const { t } = useI18n();
   const angle = -90 + (value / max) * 180;
   return (
     <div className="flex flex-col items-center">
@@ -31,10 +34,10 @@ export function RhythmGauge({ value, max = 7 }: { value: number; max?: number })
         />
         <circle cx="60" cy="62" r="3" fill="#1F1A24" />
       </svg>
-      <p className="text-xs text-muted">Practice rhythm</p>
+      <p className="text-xs text-muted">{t.app.rhythm}</p>
       <p className="text-2xl">
         {value}
-        <span className="text-sm text-muted"> / week</span>
+        <span className="text-sm text-muted"> {t.app.perWeek}</span>
       </p>
     </div>
   );

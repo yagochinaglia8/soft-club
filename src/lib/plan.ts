@@ -19,14 +19,10 @@ export function buildPlan(answers: Answers) {
   const focus: Pillar[] = ranked.filter((p) => weight[p.id] > 0).slice(0, 3);
   while (focus.length < 3) focus.push(ranked[focus.length]);
 
-  const minutes = Number(answers.time?.[0] ?? 15);
-
   return {
     focus,
     softScore: Math.min(92, Math.max(38, score)),
     potential: 88,
-    minutes,
+    minutes: Number(answers.time?.[0] ?? 15),
   };
 }
-
-export const money = (value: number) => `€${value.toFixed(value % 1 === 0 ? 0 : 2)}`;

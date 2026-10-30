@@ -32,14 +32,29 @@ soft-club/
 │   │   └── dashboard/       # DayStrip, StatCard, ProgramCard, RhythmGauge
 │   ├── sections/landing/    # seções da landing (Hero, Problem, Pillars, Pricing...)
 │   ├── pages/               # uma página por etapa do funil
-│   ├── data/                # CONTEÚDO editável: quiz, pilares, preços, FAQ
+│   ├── i18n/                # idiomas: detecção automática + textos (locales/en, pt, es, fr, de, it)
+│   ├── data/                # estrutura: quiz (pontuação), pilares, preços, depoimentos
 │   ├── context/             # estado do funil (respostas, plano, order bump...)
 │   └── lib/                 # lógica do plano, tracking, helpers
 ├── tailwind.config.js       # paleta pastel e animações
 └── vercel.json              # build + rewrite SPA
 ```
 
-**Para mudar textos, preços, perguntas do quiz ou pilares, edite só a pasta `src/data/`.**
+**Textos: `src/i18n/locales/`. Preços e pontuação do quiz: `src/data/`. Fotos/vídeos: `public/`.**
+
+## Idiomas (tradução automática)
+O site detecta o idioma do celular/navegador e mostra em **EN, PT, ES, FR, DE ou IT** (padrão: inglês).
+A visitante também pode trocar pelo seletor 🌐 no topo — a escolha fica salva no aparelho.
+Para forçar um idioma num anúncio: `?lang=pt`, `?lang=es`, etc.
+Todos os textos ficam em `src/i18n/locales/` — um arquivo por idioma, com as mesmas chaves.
+O inglês (`en.ts`) é a base; o TypeScript acusa erro se faltar algum texto em outro idioma.
+
+## Fotos e vídeos
+Coloque arquivos reais em `public/images/` e `public/videos/` com os nomes da lista em
+`docs/MIDIA.md` (também em `public/images/README.md`). Enquanto faltar um arquivo, aparece um espaço reservado pastel com o nome dele.
+
+## Depoimentos
+Seção escondida até existir pelo menos um depoimento **real** em `src/data/stories.ts`.
 
 ## Deploy na Vercel
 1. Em vercel.com → **Add New → Project** → importe este repositório do GitHub.

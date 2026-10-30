@@ -5,32 +5,24 @@ import { ProgramCard } from "@/components/dashboard/ProgramCard";
 import { RhythmGauge } from "@/components/dashboard/RhythmGauge";
 import { LogoMark } from "@/components/ui/Logo";
 import { Blob } from "@/components/ui/Blob";
+import { Reveal } from "@/lib/motion";
+import { useI18n } from "@/i18n";
 
 export function AppPreview() {
+  const { t } = useI18n();
   return (
-    <section id="app" className="scroll-mt-24 py-24">
+    <section id="app" className="scroll-mt-24 py-24 lg:py-32">
       <div className="container-soft">
-        <SectionHeading
-          eyebrow="The Soft Club app"
-          title={
-            <>
-              Your body changes
-              <br /> throughout the week
-            </>
-          }
-          aside="A daily score only tells part of the story. Soft Club maps your sleep, energy and mood over time — and adjusts your rituals when your state changes."
-        />
+        <SectionHeading eyebrow={t.app.eyebrow} title1={t.app.title1} title2={t.app.title2} aside={t.app.aside} />
 
-        {/* Device frame */}
-        <div className="relative rounded-5xl bg-gradient-to-br from-lavender via-cream to-blush p-2 shadow-soft sm:p-3">
+        <Reveal className="relative rounded-5xl bg-gradient-to-br from-lavender via-cream to-blush p-2 shadow-soft sm:p-3">
           <div className="overflow-hidden rounded-[2rem] bg-shell/80">
-            {/* Top bar */}
             <div className="flex items-center justify-between px-4 py-4 sm:px-6">
               <LogoMark />
               <div className="hidden gap-1 rounded-full bg-white/70 p-1 text-xs sm:flex">
-                {["Today", "Program", "Progress", "Circle"].map((t, i) => (
-                  <span key={t} className={`rounded-full px-4 py-1.5 ${i === 0 ? "bg-ink text-cream" : "text-muted"}`}>
-                    {t}
+                {t.app.tabs.map((tab, i) => (
+                  <span key={tab} className={`rounded-full px-4 py-1.5 ${i === 0 ? "bg-ink text-cream" : "text-muted"}`}>
+                    {tab}
                   </span>
                 ))}
               </div>
@@ -38,44 +30,40 @@ export function AppPreview() {
             </div>
 
             <div className="grid gap-4 px-4 pb-4 sm:px-6 sm:pb-6 lg:grid-cols-[1.6fr_1fr]">
-              <div className="space-y-4">
+              <div className="min-w-0 space-y-4">
                 <DayStrip />
                 <div className="grid grid-cols-2 gap-3">
-                  <StatCard label="Calm minutes" value="23" unit="min">
+                  <StatCard label={t.app.calm} value="23" unit="min">
                     <Bars values={[30, 45, 25, 60, 40, 70, 90, 55, 65, 80, 50, 75]} />
                   </StatCard>
-                  <StatCard label="Sleep score" value="84" unit="/100">
+                  <StatCard label={t.app.sleep} value="84" unit="/100">
                     <Wave color="text-lilac" />
                   </StatCard>
-                  <StatCard label="Energy today" value="76" unit="%">
+                  <StatCard label={t.app.energy} value="76" unit="%">
                     <Wave />
                   </StatCard>
-                  <StatCard label="Glow streak" value="12" unit="days">
+                  <StatCard label={t.app.streak} value="12" unit={t.app.daysUnit}>
                     <Bars values={[100, 100, 100, 100, 100, 100, 100]} color="bg-rose/60" />
                   </StatCard>
                 </div>
               </div>
 
-              <div className="relative overflow-hidden rounded-4xl bg-gradient-to-b from-blush to-peach p-5">
-                <Blob tone="rose" shape="lotus" blur={7} className="absolute inset-x-0 top-6 mx-auto h-56 w-56 animate-breathe" />
-                <p className="relative text-sm">Today’s focus</p>
-                <div className="relative mt-48 text-center">
-                  <p className="text-4xl">Glow</p>
-                  <p className="text-xs text-ink/60">Skin & Face · 5 min</p>
+              <div className="relative min-h-[300px] overflow-hidden rounded-4xl bg-gradient-to-b from-blush to-peach p-5">
+                <Blob tone="rose" shape="lotus" blur={6} className="absolute inset-x-0 top-6 mx-auto h-56 w-56 animate-breathe" />
+                <p className="relative text-sm">{t.app.focus}</p>
+                <div className="absolute inset-x-0 bottom-6 text-center">
+                  <p className="font-display text-5xl font-light italic">{t.app.focusName}</p>
+                  <p className="text-xs text-ink/60">{t.app.focusMeta}</p>
                 </div>
               </div>
             </div>
 
             <div className="grid gap-4 border-t border-line bg-white/50 px-4 py-5 sm:px-6 lg:grid-cols-[1fr_2.2fr_1fr] lg:items-center">
               <div>
-                <p className="text-xl">Program</p>
+                <p className="text-xl">{t.app.program}</p>
                 <div className="mt-3 space-y-2 text-xs">
-                  {[
-                    ["Session length", "15 min"],
-                    ["Rituals done", "18 / 28"],
-                    ["Focus", "Skin · Sleep"],
-                  ].map(([k, v]) => (
-                    <div key={k} className="flex justify-between rounded-full bg-white px-3 py-2">
+                  {t.app.programRows.map(([k, v]) => (
+                    <div key={k} className="flex justify-between gap-3 rounded-full bg-white px-3 py-2">
                       <span className="text-muted">{k}</span>
                       <span>{v}</span>
                     </div>
@@ -83,14 +71,14 @@ export function AppPreview() {
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-3">
-                <ProgramCard title="Morning Glow" progress="3 / 5" tone="rose" shape="lotus" />
-                <ProgramCard title="Deep Rest" progress="1 / 5" tone="lilac" shape="wave" />
-                <ProgramCard title="Soft Strength" progress="0 / 5" tone="sage" shape="peak" />
+                <ProgramCard title={t.app.programs.morning} progress="3 / 5" tone="rose" shape="lotus" />
+                <ProgramCard title={t.app.programs.rest} progress="1 / 5" tone="lilac" shape="wave" />
+                <ProgramCard title={t.app.programs.strength} progress="0 / 5" tone="sage" shape="peak" />
               </div>
               <RhythmGauge value={3.8} />
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
