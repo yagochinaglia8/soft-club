@@ -58,7 +58,7 @@ export const en = {
     "Stretch & breathe",
   ],
   problem: {
-    title: "You look in the mirror and your face looks more tired than you feel.",
+    title: "You look in the mirror and your face looks *more tired than you feel.*",
     text: "Puffy eyes in the morning. Lines that stay a little longer every year. A neck stiff from the phone. You bought the serum, tried the gym, saved the videos… and nothing stuck. No wonder: none of it was made for your real life.",
     cards: ["7am: puffy eyes", "3pm: tense jaw and shoulders", "11pm: scrolling instead of sleeping"],
     footer: "Soft Club Wellness fits into these moments. 15 minutes, in your living room.",
@@ -80,11 +80,11 @@ export const en = {
   },
   ritual: {
     eyebrow: "Inside the app",
-    title1: "Press play.",
-    title2: "Your face will thank you.",
+    title1: "Wake up your face,",
+    title2: "not just your alarm.",
     text: "Every routine is a short video. You follow along at home, with no equipment, no gym and no makeup needed.",
     bullets: ["Face yoga & lymphatic massage", "Pilates and stretching for your skin", "New routines every week"],
-    videoLabel: "Routine video · 16:9",
+    videoLabel: "Routine video · 9:16",
     cta: "See which routine is right for me",
   },
   how: {
@@ -191,7 +191,7 @@ export const en = {
     perWeek: "/ week",
     aiLabel: "Soft AI",
     aiQ: "I only have 10 minutes today. What should I do?",
-    aiA: "Do your 5-minute face yoga and the neck release. Save Pilates for tomorrow, your skin still gets its glow today 💗",
+    aiA: "Do your 5-minute face yoga and the neck release. Save Pilates for tomorrow, your skin still gets its glow today 🤍",
   },
   journey: {
     eyebrow: "Your first month",
@@ -227,7 +227,7 @@ export const en = {
       "Glow score to track your progress",
       "New routines every month",
     ],
-    guarantee: "100% money-back guarantee in the first 3 days",
+    guarantee: "Love it, or get 100% back in the first 3 days",
   },
   urgency: {
     foundingEnds: "Founding price ends in",
@@ -241,13 +241,16 @@ export const en = {
     quizNudge: "Finish now: quiz finishers get a special price on their first offer.",
   },
   founder: {
-    eyebrow: "Why we created Soft Club Wellness",
-    title: "Your skin deserves more than a jar of cream.",
-    paragraphs: [
-      "We created Soft Club Wellness because we were tired of the same promise: buy this cream and look ten years younger. It doesn’t work like that, and deep down we all know it.",
-      "What works is simpler. Move your face, move your body and take care of yourself a little every day. So we turned that into 15 minutes you actually look forward to.",
+    eyebrow: "Manifesto",
+    lines: [
+      "For the woman who looks in the mirror and sees a face more tired than she feels.",
+      "Who already bought the serum, saved the videos, tried the gym — *and nothing stuck.*",
+      "We don’t believe in miracles. We believe in 15 minutes.",
+      "In hands that wake up the face, a neck that lets go, a breath that slows down.",
+      "In doing a little, every day, and seeing yourself come back.",
+      "It’s not about looking 25. *It’s about looking like you — rested.*",
+      "Welcome to the club.",
     ],
-    sign: "The Soft Club Wellness team",
   },
   founding: {
     title: "Join the founding members",
@@ -285,7 +288,7 @@ export const en = {
     ],
   },
   finalCta: {
-    title: "Your glow is 15 minutes away",
+    title: "Not another serum. *A plan for your skin.*",
     text: "Take the 2-minute quiz and see your personal plan. No card needed.",
     cta: "Show me my Glow Plan",
   },
@@ -318,7 +321,7 @@ export const en = {
         subtitle: "Choose as many as you like. No judgement here.",
         options: {
           puffy: "Puffy face in the morning",
-          lines: "Fine lines and wrinkles",
+          lines: "Lines that stay a little longer",
           firmness: "Less firm skin, neck and jawline",
           dull: "Dull, tired-looking skin",
           tension: "Tension in my jaw and forehead",
@@ -355,7 +358,7 @@ export const en = {
         subtitle: "",
         options: {
           creams: "Expensive creams",
-          gym: "The gym or hard workouts",
+          gym: "The gym",
           diets: "Strict diets",
           apps: "Apps I forgot to open",
           none: "I’m just starting",
@@ -395,7 +398,7 @@ export const en = {
     today: "today",
     whatYouGet: "What you get today",
     after: "If you stay, continue with",
-    promiseTitle: "100% money-back guarantee",
+    promiseTitle: "Love it, or get 100% back",
     promise: "Don’t love it in the first 3 days? Send us one email and you get your €7 back. No questions, no hard feelings.",
     cta: "Start my trial for €7",
   },
@@ -459,7 +462,7 @@ export const en = {
     afternoon: "Good afternoon",
     evening: "Good evening",
     welcome: "Welcome",
-    day: "Day 2 of your Glow Trial",
+    day: "Day 2 · Your glow is showing up",
     soon: "“{tab}” is coming soon in this MVP.",
     rituals: "Today’s routine",
     done: "{value}% done",
@@ -468,20 +471,22 @@ export const en = {
     programs: "Your programs",
     energy: "Energy",
     why: "For your skin:",
+    streak: "Streak",
   },
   ai: {
     title: "Soft AI",
+    status: "always on",
     subtitle: "Ask about your routine, the exercises or the app.",
     placeholder: "Type your question…",
     send: "Send",
     thinking: "Soft AI is typing…",
-    hello: "Hi! I’m Soft AI 💗 Ask me anything about your routine, the exercises or how Soft Club Wellness works.",
+    hello: "Hi! I’m Soft AI 🤍 Ask me anything about your routine, the exercises or how Soft Club Wellness works.",
     error: "I can’t answer right now. Try again in a moment, or write to hello@softclub.co.",
     disclaimer: "Soft AI gives wellbeing tips, not medical advice.",
     suggestions: [
       {
         q: "I only have 10 minutes today",
-        a: "Do your 5-minute face yoga and the 5-minute neck & jaw release. Pilates can wait until tomorrow, your skin still gets its glow today 💗",
+        a: "Do your 5-minute face yoga and the 5-minute neck & jaw release. Pilates can wait until tomorrow, your skin still gets its glow today 🤍",
       },
       {
         q: "Why is there Pilates in my plan?",

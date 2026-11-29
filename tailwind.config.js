@@ -4,7 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Urbanist", "system-ui", "sans-serif"],
+        sans: ["Urbanist", "Arial", "Helvetica", "sans-serif"],
+        display: ["Fraunces", "Georgia", "serif"],
       },
       colors: {
         cream: "#FAF7F4",
@@ -21,13 +22,17 @@ export default {
         peach: "#FBE3D2",
         butter: "#F8EFC9",
       },
+      backgroundImage: {
+        // Gradient Glow — Lilac → Rose → Peach, linear 135° (brand book p.17). Max 1 per piece.
+        glow: "linear-gradient(135deg, #B7A6E3 0%, #E4A3B4 52%, #FBE3D2 100%)",
+      },
       borderRadius: {
         "4xl": "2rem",
         "5xl": "2.5rem",
       },
       boxShadow: {
-        soft: "0 20px 60px -20px rgba(31, 26, 36, 0.15)",
-        glow: "0 0 80px -10px rgba(228, 163, 180, 0.6)",
+        soft: "0 24px 60px -24px rgba(31, 26, 36, 0.18)",
+        glow: "0 14px 40px -12px rgba(228, 163, 180, 0.75)",
       },
       keyframes: {
         float: {

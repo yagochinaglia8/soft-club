@@ -50,6 +50,22 @@ Para forçar um idioma num anúncio: `?lang=pt`, `?lang=es`, etc.
 Todos os textos ficam em `src/i18n/locales/` — um arquivo por idioma, com as mesmas chaves.
 O inglês (`en.ts`) é a base; o TypeScript acusa erro se faltar algum texto em outro idioma.
 
+## Identidade (brand book)
+O guia completo está em `docs/brand/Soft-Club-Wellness-Brand-Book.pdf`. No código:
+- **Logo**: `src/components/ui/Logo.tsx` → `GotaGlow` (símbolo), `Wordmark`, `Logo` (horizontal/empilhado) com tons `color` (Cream/Shell/branco/Ink), `ink` e `cream` (monocromáticas para pastéis, gradiente e fotos). Selo circular: `Seal.tsx`.
+- **Tipografia**: títulos em Fraunces (300/350/400) com 1–3 palavras em itálico (`*assim*` nos textos); corpo e botões em Urbanist.
+- **Cor do texto**: sempre Ink (ou Cream sobre Ink). Rose e Lilac só em superfícies, botões e formas.
+- **Gradiente Glow** (`bg-glow`): no máximo um por página — o botão principal de conversão.
+- **Movimento**: breathe 8s, float 9s, fade up 16px/0.7s, drift 18s, shine 3.6s, curva `cubic-bezier(.2,.7,.2,1)`.
+- **Ícones**: linha 1.5px (`Icon.tsx`); a gota como marcador de sequência (`DropDot`).
+- **Ícones do app**: `public/apple-touch-icon.png`, `icon-512.png`, `icon-dark-512.png`, `favicon.svg`.
+
+## Tom de voz
+Gentil (nunca culpa), simples (nunca técnico), sensorial (nunca frio), honesto (nunca milagroso).
+Palavras nossas: glow, soft, ritual, 15 minutos, despertar, fresco, soltar, respirar, seu plano, clube, aspecto mais firme, descansada, em casa, vida real.
+Evitamos: anti-idade, combater rugas, defeitos, treino, queimar, milagre, cura/tratar, garantido, última chance, velha/feia.
+Emojis: no máximo 1 por frase, só os suaves (✨ 🌙 ☀️ 🤍). A Soft AI segue as mesmas regras (`api/ask.js`).
+
 ## Nome da marca
 Sempre **Soft Club Wellness**, nunca traduzido. A página tem `translate="no"` e `<meta name="google" content="notranslate">`
 para o Chrome não traduzir o site por cima (ele já se traduz sozinho em 6 idiomas).

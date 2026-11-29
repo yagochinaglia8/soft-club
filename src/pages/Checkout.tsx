@@ -9,6 +9,7 @@ import { ORDER_BUMP_PRICE, TRIAL_PRICE, planById } from "@/data/plans";
 import { track } from "@/lib/analytics";
 import { pad, splitTime, useQuizBonus } from "@/lib/urgency";
 import { fmt, useI18n } from "@/i18n";
+import { Icon } from "@/components/ui/Icon";
 
 /**
  * Demo checkout. To go live, replace handleSubmit with a redirect to a
@@ -80,8 +81,8 @@ export default function Checkout() {
                   <span className="mt-2 flex flex-wrap items-center gap-2 text-sm">
                     <s className="text-muted">{money(ORDER_BUMP_PRICE)}</s>
                     <span className="font-medium text-ink">{money(bumpPrice)}</span>
-                    <span className="rounded-md bg-ink px-1.5 py-0.5 text-[11px] tabular-nums text-cream">
-                      ⏳ {pad(left.m)}:{pad(left.s)}
+                    <span className="inline-flex items-center gap-1 rounded-md bg-ink px-1.5 py-0.5 text-[11px] tabular-nums text-cream"><Icon name="clock" className="h-3 w-3" />
+                      {pad(left.m)}:{pad(left.s)}
                     </span>
                   </span>
                 )}
@@ -105,8 +106,8 @@ export default function Checkout() {
           <Button type="submit" className="mt-6 w-full" disabled={loading}>
             {loading ? t.checkout.processing : fmt(t.checkout.pay, { price: money(total) })}
           </Button>
-          <p className="mt-3 text-center text-xs text-muted">🔒 {t.checkout.secure}</p>
-          <p className="mt-2 text-center text-xs text-muted">🛡️ {t.pricing.guarantee}</p>
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted"><Icon name="lock" className="h-3.5 w-3.5" /> {t.checkout.secure}</p>
+          <p className="mt-2 flex items-center justify-center gap-1.5 text-xs text-muted"><Icon name="heart" className="h-3.5 w-3.5" /> {t.pricing.guarantee}</p>
         </aside>
       </form>
     </FunnelLayout>

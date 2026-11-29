@@ -86,8 +86,7 @@ export default function Quiz() {
                       : "border-white/70 bg-white/70 hover:-translate-y-0.5 hover:border-rose/60 hover:bg-white"
                   }`}
                 >
-                  {o.emoji && <span className="text-2xl">{o.emoji}</span>}
-                  <span className="flex-1">{label}</span>
+                                    <span className="flex-1">{label}</span>
                   {q.multi && (
                     <span
                       className={`grid h-6 w-6 place-items-center rounded-full border text-xs transition ${
@@ -112,7 +111,7 @@ export default function Quiz() {
 
       {isEmailStep && (
         <form onSubmit={submitEmail} className="stagger pt-8">
-          <p className="eyebrow text-rose">✓ {t.quiz.emailEyebrow}</p>
+          <p className="eyebrow">{t.quiz.emailEyebrow}</p>
           <h1 className="mt-3 text-3xl leading-tight sm:text-5xl">{t.quiz.emailTitle}</h1>
           <p className="mt-3 text-muted">{t.quiz.emailText}</p>
           <div className="mt-10 space-y-3">

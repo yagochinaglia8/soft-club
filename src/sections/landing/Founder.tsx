@@ -1,36 +1,30 @@
 import { Photo } from "@/components/ui/Media";
-import { Sparkle } from "@/components/ui/Sparkle";
+import { rich } from "@/components/ui/Accent";
+import { Logo } from "@/components/ui/Logo";
+import { Glow } from "@/components/ui/Glow";
 import { Reveal } from "@/lib/motion";
 import { useI18n } from "@/i18n";
 
-/** Brand manifesto with a portrait — the human side of the brand. */
+/** The brand manifesto (brand book p.05), on Lavender, with a portrait. */
 export function Founder() {
   const { t } = useI18n();
   return (
-    <section className="bg-shell/60 py-20 lg:py-32">
-      <div className="container-soft grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
-        <Reveal className="relative mx-auto w-full max-w-md">
-          <Photo
-            file="founder.jpg"
-            ratio="4:5"
-            tone="peach"
-            className="grain aspect-[4/5] rounded-[2.75rem] shadow-soft"
-          />
-          <Sparkle className="absolute -top-3 right-3 h-10 w-10 animate-spin sm:-right-3 text-rose [animation-duration:10s]" />
+    <section className="relative overflow-hidden bg-lavender/70 py-20 lg:py-32">
+      <Glow tone="rose" className="absolute -bottom-40 -right-32 h-[460px] w-[460px] animate-drift" />
+      <div className="container-soft relative grid items-center gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+        <Reveal className="relative mx-auto w-full max-w-sm lg:order-2">
+          <Photo file="founder.jpg" ratio="4:5" tone="peach" className="grain aspect-[4/5] rounded-[2.5rem] shadow-soft" />
         </Reveal>
-        <Reveal delay={150}>
+        <Reveal delay={120} className="lg:order-1">
           <p className="eyebrow">{t.founder.eyebrow}</p>
-          <h2 className="mt-4 font-display text-4xl font-light italic leading-[1.08] [text-wrap:balance] sm:text-5xl">
-            {t.founder.title}
-          </h2>
-          <div className="mt-6 max-w-[34rem] space-y-4 text-[17px] leading-relaxed text-muted">
-            {t.founder.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
+          <div className="mt-6 space-y-1.5 font-display text-[1.45rem] font-light leading-[1.4] text-ink sm:text-[1.9rem]">
+            {t.founder.lines.map((line, i) => (
+              <p key={i}>{rich(line)}</p>
             ))}
           </div>
-          <p className="mt-8 flex items-center gap-3 text-sm text-ink">
-            <span className="h-px w-10 bg-ink/40" /> {t.founder.sign}
-          </p>
+          <div className="mt-8">
+            <Logo to={null} size="sm" />
+          </div>
         </Reveal>
       </div>
     </section>

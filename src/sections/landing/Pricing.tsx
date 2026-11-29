@@ -25,13 +25,13 @@ export function Pricing() {
             <Blob tone="rose" shape="lotus" blur={8} className="absolute -bottom-16 -right-16 h-64 w-64 animate-breathe opacity-90" />
             <p className="text-xs uppercase tracking-[0.2em] text-cream/60">{t.pricing.startHere}</p>
             <h3 className="mt-6 text-3xl">{t.offerNames.trial}</h3>
-            <p className="mt-2 text-5xl">{money(TRIAL_PRICE)}</p>
+            <p className="mt-2 font-display text-5xl font-light">{money(TRIAL_PRICE)}</p>
             <p className="relative mt-4 max-w-[17rem] text-sm leading-relaxed text-cream/75">{t.pricing.trialText}</p>
             <p className="relative mt-5 flex items-center gap-2 text-sm">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-mint text-xs text-ink">✓</span>
               {t.pricing.guarantee}
             </p>
-            <Button to="/quiz" variant="soft" className="relative mt-8 w-full sm:w-auto">
+            <Button to="/quiz" variant="glow" className="relative mt-8 w-full sm:w-auto">
               {t.pricing.trialCta} <Arrow />
             </Button>
           </Reveal>
@@ -46,7 +46,7 @@ export function Pricing() {
               >
                 {copy.highlight && <span className="absolute right-6 top-6 rounded-full bg-blush px-3 py-1 text-xs">{copy.highlight}</span>}
                 <p className="text-xs uppercase tracking-[0.2em] text-muted">{copy.name}</p>
-                <p className="mt-6 text-5xl">
+                <p className="mt-6 font-display text-5xl font-light">
                   {money(p.price)}
                   <span className="text-lg text-muted">{p.period === "month" ? t.pricing.month : t.pricing.year}</span>
                 </p>

@@ -14,7 +14,7 @@ export function Faq() {
             <div key={item.q}>
               <button
                 onClick={() => setOpen(open === i ? null : i)}
-                className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg transition-colors hover:text-rose"
+                className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg transition-colors hover:text-ink/70"
                 aria-expanded={open === i}
               >
                 {item.q}

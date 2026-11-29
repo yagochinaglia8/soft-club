@@ -39,7 +39,7 @@ export default function Upgrade() {
           <Blob tone="lilac" shape="lotus" blur={6} className="absolute inset-x-0 -top-10 mx-auto h-64 w-64 animate-breathe opacity-90" />
           <div className="relative pt-36">
             <span className="rounded-full bg-blush px-3 py-1 text-xs">{t.upgrade.saving}</span>
-            <p className="mt-4 text-5xl">
+            <p className="mt-4 font-display text-5xl font-light">
               {money(yearly.price)}
               <span className="text-lg text-muted">{t.pricing.year}</span>
             </p>

@@ -1,6 +1,7 @@
 import { Blob } from "@/components/ui/Blob";
 import { Sparkle } from "@/components/ui/Sparkle";
 import { Reveal } from "@/lib/motion";
+import { rich } from "@/components/ui/Accent";
 import { useI18n } from "@/i18n";
 
 const CARDS = [
@@ -17,8 +18,8 @@ export function Problem() {
       <div className="container-soft">
         <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
           <Reveal>
-            <h2 className="font-display text-[2rem] font-light italic leading-[1.12] [text-wrap:balance] sm:text-5xl">
-              {t.problem.title}
+            <h2 className="text-[2rem] leading-[1.12] [text-wrap:balance] sm:text-5xl">
+              {rich(t.problem.title)}
             </h2>
           </Reveal>
           <Reveal delay={120} className="max-w-md text-[16px] leading-relaxed text-muted">

@@ -30,7 +30,7 @@ export function Hero() {
           <h1 className="mt-6 text-[2.75rem] leading-[1] [text-wrap:balance] min-[390px]:text-[3rem] sm:text-7xl lg:text-[5.2rem]">
             {t.hero.title1}
             <br />
-            <Accent gradient>{t.hero.title2}</Accent>
+            <Accent>{t.hero.title2}</Accent>
           </h1>
           <p className="mt-5 max-w-md text-[17px] leading-relaxed text-muted sm:mt-7 sm:text-lg">{t.hero.text}</p>
           <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
@@ -77,7 +77,7 @@ function HeroVisual({ y }: { y: number }) {
 
       <div className="card absolute -left-5 top-14 w-36 p-3.5 sm:-left-10 sm:w-44 sm:p-4" style={{ transform: `translateY(${-y * 0.4}px)` }}>
         <p className="text-xs text-muted">{t.hero.cardScore}</p>
-        <p className="mt-1 text-2xl sm:text-3xl">
+        <p className="mt-1 font-display text-2xl sm:text-3xl">
           <CountUp to={84} />
           <span className="text-sm text-muted sm:text-base"> /100</span>
         </p>

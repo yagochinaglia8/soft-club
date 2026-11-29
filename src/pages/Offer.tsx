@@ -8,6 +8,7 @@ import { PLANS, TRIAL_PRICE } from "@/data/plans";
 import { buildPlan } from "@/lib/plan";
 import { track } from "@/lib/analytics";
 import { fmt, useI18n } from "@/i18n";
+import { Icon } from "@/components/ui/Icon";
 
 export default function Offer() {
   const { t, money } = useI18n();
@@ -28,14 +29,14 @@ export default function Offer() {
           </p>
           <h1 className="relative mt-4 max-w-md text-[2.2rem] leading-tight sm:text-5xl">{fmt(t.offer.title, { trial: t.offerNames.trial })}</h1>
           <p className="relative mt-3 max-w-md text-muted">{t.offer.text}</p>
-          <p className="relative mt-6 text-6xl">
+          <p className="relative mt-6 font-display text-6xl font-light">
             {money(TRIAL_PRICE)}
             <span className="ml-2 text-lg text-muted">{t.offer.today}</span>
           </p>
         </div>
 
         <div className="mt-6 flex gap-4 rounded-[2rem] border-2 border-mint/60 bg-sage/40 p-5">
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-xl">🛡️</span>
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white text-ink"><Icon name="heart" className="h-5 w-5" /></span>
           <div>
             <p className="text-lg">{t.offer.promiseTitle}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">{t.offer.promise}</p>
@@ -70,7 +71,7 @@ export default function Offer() {
                   {active && <span className="h-2.5 w-2.5 animate-pop rounded-full bg-ink" />}
                 </span>
                 <p className="mt-3 text-lg">{copy.name}</p>
-                <p className="text-3xl">
+                <p className="font-display text-3xl">
                   {money(p.price)}
                   <span className="text-base text-muted">{p.period === "month" ? t.pricing.month : t.pricing.year}</span>
                 </p>
@@ -82,7 +83,7 @@ export default function Offer() {
         <FoundingCountdown className="mt-5" />
 
         <div className="sticky bottom-[calc(12px+env(safe-area-inset-bottom,0px))] mt-10 sm:static">
-          <Button to="/checkout" className="w-full shadow-soft sm:w-auto" onClick={() => track("initiate_checkout", { plan: state.plan })}>
+          <Button to="/checkout" variant="glow" className="w-full sm:w-auto" onClick={() => track("initiate_checkout", { plan: state.plan })}>
             {t.offer.cta} <Arrow />
           </Button>
         </div>

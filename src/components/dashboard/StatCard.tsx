@@ -16,7 +16,7 @@ export function StatCard({
   return (
     <div className={`rounded-3xl bg-white p-4 shadow-sm ${className}`}>
       <p className="text-xs text-muted">{label}</p>
-      <p className="mt-1 text-3xl leading-none">
+      <p className="mt-1 font-display text-3xl leading-none">
         {value}
         {unit && <span className="ml-1 text-sm text-muted">{unit}</span>}
       </p>

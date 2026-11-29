@@ -26,13 +26,13 @@ export default function Plan() {
         <h1 className="mt-3 text-[2.2rem] leading-tight sm:text-5xl">
           {fmt(t.plan.title1, { name: state.name || t.plan.fallbackName })}
           <br />
-          <Accent gradient>{t.plan.title2}</Accent>
+          <Accent>{t.plan.title2}</Accent>
         </h1>
 
         <div className="card mt-8 grid gap-6 p-6 sm:grid-cols-2 sm:p-8">
           <div>
             <p className="text-sm text-muted">{t.plan.today}</p>
-            <p className="mt-1 text-6xl">
+            <p className="mt-1 font-display text-6xl font-light">
               <CountUp to={plan.softScore} />
             </p>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-line">
@@ -41,7 +41,7 @@ export default function Plan() {
           </div>
           <div>
             <p className="text-sm text-muted">{t.plan.potential}</p>
-            <p className="mt-1 text-6xl">
+            <p className="mt-1 font-display text-6xl font-light">
               <CountUp to={plan.potential} duration={1800} />
               <span className="ml-2 inline-block animate-bounce text-lg text-mint">▲</span>
             </p>
@@ -102,7 +102,7 @@ export default function Plan() {
       </div>
 
       <div className="sticky bottom-[calc(12px+env(safe-area-inset-bottom,0px))] mt-10 sm:static">
-        <Button to="/offer" className="w-full shadow-soft sm:w-auto">
+        <Button to="/offer" variant="glow" className="w-full sm:w-auto">
           {t.plan.cta} <Arrow />
         </Button>
       </div>

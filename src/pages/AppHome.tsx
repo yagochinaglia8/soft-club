@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useFunnel } from "@/context/FunnelContext";
-import { LogoMark } from "@/components/ui/Logo";
+import { Logo } from "@/components/ui/Logo";
 import { Blob } from "@/components/ui/Blob";
 import { DayStrip } from "@/components/dashboard/DayStrip";
 import { StatCard, Bars, Wave } from "@/components/dashboard/StatCard";
@@ -12,6 +12,8 @@ import { UpsellSheet } from "@/components/app/UpsellSheet";
 import { SoftAI } from "@/components/app/SoftAI";
 import { UPSELLS, type UpsellId } from "@/data/plans";
 import { buildPlan } from "@/lib/plan";
+import { GlowRing } from "@/components/dashboard/GlowRing";
+import { DropDot } from "@/components/ui/Icon";
 import { fmt, useI18n } from "@/i18n";
 
 const TAB_ICONS = [
@@ -41,10 +43,7 @@ export default function AppHome() {
     <div className="min-h-[100svh] bg-shell/70 pb-[calc(88px+env(safe-area-inset-bottom,0px))] sm:pb-10">
       <header className="sticky top-0 z-20 border-b border-line bg-cream/85 pt-[env(safe-area-inset-top,0px)] backdrop-blur-xl">
         <div className="container-soft flex items-center justify-between py-3 sm:py-4">
-          <span className="flex items-center gap-2" translate="no">
-            <LogoMark className="h-8 w-8" />
-            <span className="hidden text-sm font-medium sm:inline">soft club wellness</span>
-          </span>
+          <Logo to={null} size="sm" />
           <nav className="hidden gap-1 rounded-full bg-white/70 p-1 text-sm sm:flex">
             {TABS.map((tb, i) => (
               <button key={tb} onClick={() => setTab(i)} className={`rounded-full px-4 py-1.5 transition ${tab === i ? "bg-ink text-cream" : "text-muted hover:text-ink"}`}>
@@ -116,12 +115,14 @@ export default function AppHome() {
                 </ul>
               </section>
 
-              <section className="relative min-h-[300px] overflow-hidden rounded-4xl bg-gradient-to-b from-blush to-peach p-6">
-                <Blob tone={plan.focus[0].tone} shape="lotus" blur={6} className="absolute inset-x-0 top-6 mx-auto h-56 w-56 animate-breathe" />
-                <p className="relative text-sm">{t.appHome.score}</p>
-                <div className="absolute inset-x-0 bottom-6 text-center">
-                  <p className="text-6xl tabular-nums">{Math.min(99, plan.softScore + done.length * 2)}</p>
-                  <p className="text-xs text-ink/60">{fmt(t.appHome.scoreMeta, { value: done.length * 2, goal: plan.potential })}</p>
+              <section className="relative flex min-h-[300px] flex-col items-center justify-center overflow-hidden rounded-4xl bg-gradient-to-b from-blush to-peach p-6">
+                <GlowRing value={Math.min(99, plan.softScore + done.length * 2)} label={t.appHome.score} />
+                <p className="mt-3 text-xs text-ink/70">{fmt(t.appHome.scoreMeta, { value: done.length * 2, goal: plan.potential })}</p>
+                <div className="mt-5 flex items-center gap-2 text-xs text-ink/70">
+                  <span>{t.appHome.streak}</span>
+                  {[true, true, true, done.length === plan.focus.length, false, false, false].map((d, i) => (
+                    <DropDot key={i} done={d} className="h-4 w-4" />
+                  ))}
                 </div>
               </section>
             </div>

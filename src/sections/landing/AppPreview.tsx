@@ -26,7 +26,7 @@ export function AppPreview() {
                   </span>
                 ))}
               </div>
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-blush text-xs">A</span>
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-blush text-xs">C</span>
             </div>
 
             <div className="grid gap-4 px-4 pb-4 sm:px-6 sm:pb-6 lg:grid-cols-[1.6fr_1fr]">
@@ -82,7 +82,7 @@ export function AppPreview() {
 
         <Reveal delay={150} className="mx-auto mt-6 max-w-xl space-y-2.5 sm:mt-8">
           <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted">
-            <span className="grid h-6 w-6 place-items-center rounded-full bg-lavender text-[11px] text-ink">AI</span>
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-ink"><LogoMark className="h-3.5 w-3.5" /></span>
             {t.app.aiLabel}
           </p>
           <p className="ml-auto w-fit max-w-[85%] rounded-3xl rounded-br-md bg-ink px-4 py-3 text-[15px] text-cream">{t.app.aiQ}</p>

@@ -55,7 +55,7 @@ export const pt: Dict = {
     "Alongar e respirar",
   ],
   problem: {
-    title: "Você se olha no espelho e seu rosto parece mais cansado do que você se sente.",
+    title: "Você se olha no espelho e seu rosto parece *mais cansado do que você se sente.*",
     text: "Olhos inchados de manhã. Linhas que ficam um pouco mais a cada ano. Um pescoço duro de tanto celular. Você comprou o sérum, tentou a academia, salvou os vídeos… e nada ficou. Não é à toa: nada disso foi feito para a sua vida real.",
     cards: ["7h: olhos inchados", "15h: mandíbula e ombros tensos", "23h: rolando o feed em vez de dormir"],
     footer: "O Soft Club Wellness cabe nesses momentos. 15 minutos, na sua sala.",
@@ -77,11 +77,11 @@ export const pt: Dict = {
   },
   ritual: {
     eyebrow: "Por dentro do app",
-    title1: "Aperte o play.",
-    title2: "Seu rosto vai agradecer.",
+    title1: "Desperte o seu rosto,",
+    title2: "não só o despertador.",
     text: "Cada rotina é um vídeo curto. Você acompanha em casa, sem equipamento, sem academia e sem precisar de maquiagem.",
     bullets: ["Yoga facial & drenagem linfática", "Pilates e alongamento para a sua pele", "Novas rotinas toda semana"],
-    videoLabel: "Vídeo da rotina · 16:9",
+    videoLabel: "Vídeo da rotina · 9:16",
     cta: "Ver qual rotina é ideal para mim",
   },
   how: {
@@ -188,7 +188,7 @@ export const pt: Dict = {
     perWeek: "/ semana",
     aiLabel: "Soft AI",
     aiQ: "Hoje só tenho 10 minutos. O que eu faço?",
-    aiA: "Faça o seu yoga facial de 5 minutos e o soltar o pescoço. Deixe o Pilates para amanhã, a sua pele ganha o glow dela hoje mesmo 💗",
+    aiA: "Faça o seu yoga facial de 5 minutos e o soltar o pescoço. Deixe o Pilates para amanhã, a sua pele ganha o glow dela hoje mesmo 🤍",
   },
   journey: {
     eyebrow: "Seu primeiro mês",
@@ -224,7 +224,7 @@ export const pt: Dict = {
       "Glow score para acompanhar sua evolução",
       "Novas rotinas todo mês",
     ],
-    guarantee: "Garantia de 100% do dinheiro de volta nos 3 primeiros dias",
+    guarantee: "Ame, ou receba 100% de volta nos 3 primeiros dias",
   },
   urgency: {
     foundingEnds: "O preço de fundadora acaba em",
@@ -238,13 +238,16 @@ export const pt: Dict = {
     quizNudge: "Termine agora: quem conclui o quiz ganha um preço especial na primeira oferta.",
   },
   founder: {
-    eyebrow: "Por que criamos o Soft Club Wellness",
-    title: "Sua pele merece mais do que um pote de creme.",
-    paragraphs: [
-      "Criamos o Soft Club Wellness porque cansamos da mesma promessa: compre este creme e pareça dez anos mais jovem. Não funciona assim, e no fundo todas nós sabemos disso.",
-      "O que funciona é mais simples. Movimentar o rosto, movimentar o corpo e cuidar de si um pouco todos os dias. Então transformamos isso em 15 minutos que você vai querer que cheguem.",
+    eyebrow: "Manifesto",
+    lines: [
+      "Para a mulher que olha no espelho e vê um rosto mais cansado do que ela se sente.",
+      "Que já comprou o sérum, salvou os vídeos, tentou a academia — *e nada ficou.*",
+      "A gente não acredita em milagre. Acredita em 15 minutos.",
+      "Em mãos que despertam o rosto, num pescoço que solta, numa respiração que desacelera.",
+      "Em fazer pouco, todo dia, e se ver voltar.",
+      "Não é sobre parecer ter 25. *É sobre parecer você — descansada.*",
+      "Bem-vinda ao clube.",
     ],
-    sign: "Equipe Soft Club Wellness",
   },
   founding: {
     title: "Entre para as membros fundadoras",
@@ -282,7 +285,7 @@ export const pt: Dict = {
     ],
   },
   finalCta: {
-    title: "Seu glow está a 15 minutos de distância",
+    title: "Não é mais um sérum. *É um plano para a sua pele.*",
     text: "Faça o quiz de 2 minutos e veja o seu plano pessoal. Não precisa de cartão.",
     cta: "Mostrar meu Glow Plan",
   },
@@ -314,7 +317,7 @@ export const pt: Dict = {
         subtitle: "Escolha quantas quiser. Aqui ninguém julga.",
         options: {
           puffy: "Rosto inchado de manhã",
-          lines: "Linhas finas e rugas",
+          lines: "Linhas que ficam um pouco mais",
           firmness: "Pele, pescoço e mandíbula menos firmes",
           dull: "Pele opaca, com cara de cansada",
           tension: "Tensão na mandíbula e na testa",
@@ -351,7 +354,7 @@ export const pt: Dict = {
         subtitle: "",
         options: {
           creams: "Cremes caros",
-          gym: "Academia ou treinos pesados",
+          gym: "Academia",
           diets: "Dietas rígidas",
           apps: "Apps que esqueci de abrir",
           none: "Estou começando agora",
@@ -391,7 +394,7 @@ export const pt: Dict = {
     today: "hoje",
     whatYouGet: "O que você recebe hoje",
     after: "Se ficar, continue com",
-    promiseTitle: "Garantia de 100% do dinheiro de volta",
+    promiseTitle: "Ame, ou receba 100% de volta",
     promise: "Não amou nos 3 primeiros dias? Mande um e-mail e você recebe seus €7 de volta. Sem perguntas, sem ressentimentos.",
     cta: "Começar meu teste por €7",
   },
@@ -455,7 +458,7 @@ export const pt: Dict = {
     afternoon: "Boa tarde",
     evening: "Boa noite",
     welcome: "Bem-vinda",
-    day: "Dia 2 do seu Teste Glow",
+    day: "Dia 2 · Seu glow está aparecendo",
     soon: "“{tab}” chega em breve neste MVP.",
     rituals: "Rotina de hoje",
     done: "{value}% feito",
@@ -464,20 +467,22 @@ export const pt: Dict = {
     programs: "Seus programas",
     energy: "Energia",
     why: "Para a sua pele:",
+    streak: "Sequência",
   },
   ai: {
     title: "Soft AI",
+    status: "sempre ligada",
     subtitle: "Pergunte sobre a sua rotina, os exercícios ou o app.",
     placeholder: "Escreva sua pergunta…",
     send: "Enviar",
     thinking: "A Soft AI está digitando…",
-    hello: "Oi! Eu sou a Soft AI 💗 Me pergunte qualquer coisa sobre a sua rotina, os exercícios ou como o Soft Club Wellness funciona.",
+    hello: "Oi! Eu sou a Soft AI 🤍 Me pergunte qualquer coisa sobre a sua rotina, os exercícios ou como o Soft Club Wellness funciona.",
     error: "Não consigo responder agora. Tente de novo em instantes, ou escreva para hello@softclub.co.",
     disclaimer: "A Soft AI dá dicas de bem-estar, não orientação médica.",
     suggestions: [
       {
         q: "Hoje só tenho 10 minutos",
-        a: "Faça o seu yoga facial de 5 minutos e os 5 minutos de soltar pescoço & mandíbula. O Pilates pode esperar até amanhã, a sua pele ganha o glow dela hoje mesmo 💗",
+        a: "Faça o seu yoga facial de 5 minutos e os 5 minutos de soltar pescoço & mandíbula. O Pilates pode esperar até amanhã, a sua pele ganha o glow dela hoje mesmo 🤍",
       },
       {
         q: "Por que tem Pilates no meu plano?",

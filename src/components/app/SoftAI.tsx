@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useI18n } from "@/i18n";
+import { GotaGlow } from "@/components/ui/Logo";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -59,11 +60,11 @@ export function SoftAI() {
   };
 
   return (
-    <section className="card flex h-[min(70svh,620px)] flex-col overflow-hidden p-0">
-      <header className="flex items-center gap-3 border-b border-line px-5 py-4">
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-lavender to-blush text-sm">AI</span>
+    <section className="flex h-[min(70svh,620px)] flex-col overflow-hidden rounded-[2rem] bg-lavender shadow-soft">
+      <header className="flex items-center gap-3 border-b border-white/60 px-5 py-4">
+        <span className="grid h-10 w-10 place-items-center rounded-full bg-ink"><GotaGlow className="h-5 w-5" /></span>
         <div>
-          <p className="text-lg leading-tight">{t.ai.title}</p>
+          <p className="font-display text-lg leading-tight">{t.ai.title} <span className="font-sans text-xs text-muted">· {t.ai.status}</span></p>
           <p className="text-xs text-muted">{t.ai.subtitle}</p>
         </div>
       </header>
@@ -83,7 +84,7 @@ export function SoftAI() {
         {msgs.length === 1 && (
           <div className="flex flex-wrap gap-2 pt-2">
             {t.ai.suggestions.map((s) => (
-              <button key={s.q} onClick={() => ask(s.q)} className="rounded-full border border-rose/40 bg-blush/40 px-3.5 py-2 text-left text-sm transition hover:bg-blush">
+              <button key={s.q} onClick={() => ask(s.q)} className="rounded-full bg-white px-3.5 py-2 text-left text-sm shadow-sm transition hover:bg-cream">
                 {s.q}
               </button>
             ))}
@@ -92,7 +93,7 @@ export function SoftAI() {
         <div ref={endRef} />
       </div>
 
-      <form onSubmit={onSubmit} className="flex gap-2 border-t border-line p-3">
+      <form onSubmit={onSubmit} className="flex gap-2 border-t border-white/60 p-3">
         <input
           id="soft-ai-input"
           value={input}
