@@ -1,6 +1,6 @@
-# Soft Club — MVP
+# Soft Club Wellness — MVP
 
-> Age softly. Live fully. Membership de bem-estar para mulheres 30–55+.
+> O app de glow em 15 minutos para mulheres de 30+: yoga facial, Pilates e alongamento (70% rosto, 30% corpo para a pele).
 
 Landing page + funil de vendas completo + área de membros (mini SaaS), em tons pastéis, inspirado na linguagem visual do Luma (blobs com gradiente e blur, cards arredondados, tipografia Urbanist).
 
@@ -21,7 +21,8 @@ npm run build    # gera /dist
 ```
 soft-club/
 ├── public/                  # arquivos estáticos (favicon; imagens em public/images)
-├── docs/FUNIL.md            # mapa do funil, métricas e próximos passos
+├── api/ask.js               # Soft AI (função da Vercel)
+├── docs/FUNIL.md            # oferta, funil, urgência, Soft AI e próximos passos
 ├── src/
 │   ├── App.tsx              # rotas do funil
 │   ├── main.tsx             # entrada
@@ -48,6 +49,17 @@ A visitante também pode trocar pelo seletor 🌐 no topo — a escolha fica sal
 Para forçar um idioma num anúncio: `?lang=pt`, `?lang=es`, etc.
 Todos os textos ficam em `src/i18n/locales/` — um arquivo por idioma, com as mesmas chaves.
 O inglês (`en.ts`) é a base; o TypeScript acusa erro se faltar algum texto em outro idioma.
+
+## Nome da marca
+Sempre **Soft Club Wellness**, nunca traduzido. A página tem `translate="no"` e `<meta name="google" content="notranslate">`
+para o Chrome não traduzir o site por cima (ele já se traduz sozinho em 6 idiomas).
+
+## Soft AI
+Assistente dos membros dentro do app. Para ativar as perguntas livres, adicione `ANTHROPIC_API_KEY`
+nas variáveis de ambiente da Vercel (veja `docs/FUNIL.md`). Código em `api/ask.js`.
+
+## Urgência e escassez
+Configuradas em `src/data/urgency.ts` e sempre verdadeiras (regra da UE). Detalhes em `docs/FUNIL.md`.
 
 ## Fotos e vídeos
 Coloque arquivos reais em `public/images/` e `public/videos/` com os nomes da lista em

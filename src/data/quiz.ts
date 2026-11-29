@@ -4,19 +4,15 @@ import type { PillarId } from "./pillars";
 export type QuizOption = {
   id: string;
   emoji?: string;
-  /** Pillars this answer points to (used to build the personal plan) */
+  /** Routines this answer points to (used to build the personal plan) */
   pillars?: PillarId[];
   /** Points added to the "Soft Score" (higher = better baseline) */
   score?: number;
 };
 
-export type QuizQuestionId = "age" | "concerns" | "sleep" | "energy" | "movement" | "time" | "tried";
+export type QuizQuestionId = "age" | "mirror" | "skincare" | "sleep" | "movement" | "time" | "tried";
 
-export type QuizQuestion = {
-  id: QuizQuestionId;
-  multi?: boolean;
-  options: QuizOption[];
-};
+export type QuizQuestion = { id: QuizQuestionId; multi?: boolean; options: QuizOption[] };
 
 export const QUIZ: QuizQuestion[] = [
   {
@@ -29,15 +25,23 @@ export const QUIZ: QuizQuestion[] = [
     ],
   },
   {
-    id: "concerns",
+    id: "mirror",
     multi: true,
     options: [
-      { id: "skin", pillars: ["skin"] },
-      { id: "sleep", pillars: ["sleep"] },
-      { id: "body", pillars: ["move"] },
-      { id: "stress", pillars: ["mind"] },
-      { id: "energy", pillars: ["energy"] },
-      { id: "food", pillars: ["nourish"] },
+      { id: "puffy", pillars: ["massage"] },
+      { id: "lines", pillars: ["face"] },
+      { id: "firmness", pillars: ["face", "pilates"] },
+      { id: "dull", pillars: ["massage", "sleep"] },
+      { id: "tension", pillars: ["stretch"] },
+      { id: "posture", pillars: ["pilates", "stretch"] },
+    ],
+  },
+  {
+    id: "skincare",
+    options: [
+      { id: "none", score: 6 },
+      { id: "basic", score: 10 },
+      { id: "lots", score: 8 },
     ],
   },
   {
@@ -46,15 +50,7 @@ export const QUIZ: QuizQuestion[] = [
       { id: "rested", score: 15 },
       { id: "ok", score: 10 },
       { id: "tired", score: 4, pillars: ["sleep"] },
-      { id: "broken", score: 2, pillars: ["sleep", "mind"] },
-    ],
-  },
-  {
-    id: "energy",
-    options: [
-      { id: "steady", score: 15 },
-      { id: "dip", score: 10 },
-      { id: "crash", score: 4, pillars: ["energy", "nourish"] },
+      { id: "broken", score: 2, pillars: ["sleep", "stretch"] },
     ],
   },
   {
@@ -62,8 +58,8 @@ export const QUIZ: QuizQuestion[] = [
     options: [
       { id: "daily", score: 15 },
       { id: "weekly", score: 11 },
-      { id: "rarely", score: 5, pillars: ["move"] },
-      { id: "never", score: 3, pillars: ["move"] },
+      { id: "rarely", score: 5, pillars: ["pilates"] },
+      { id: "never", score: 3, pillars: ["pilates", "stretch"] },
     ],
   },
   {
@@ -77,6 +73,6 @@ export const QUIZ: QuizQuestion[] = [
   {
     id: "tried",
     multi: true,
-    options: [{ id: "expensive" }, { id: "intense" }, { id: "diets" }, { id: "apps" }, { id: "none" }],
+    options: [{ id: "creams" }, { id: "gym" }, { id: "diets" }, { id: "apps" }, { id: "none" }],
   },
 ];

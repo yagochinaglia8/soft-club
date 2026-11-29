@@ -7,6 +7,7 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Button, Arrow } from "@/components/ui/Button";
 import { track } from "@/lib/analytics";
 import { useI18n } from "@/i18n";
+import { FoundingCountdown } from "@/components/ui/Countdown";
 
 const TOTAL = QUIZ.length + 1; // questions + email step
 
@@ -38,6 +39,8 @@ export default function Quiz() {
 
   const submitEmail = (e: FormEvent) => {
     e.preventDefault();
+    // Starts the real quiz-bonus timer (cheaper PDF in the checkout for QUIZ_BONUS.minutes)
+    if (!state.quizDoneAt) update({ quizDoneAt: Date.now() });
     track("quiz_complete");
     track("lead", { email: state.email });
     navigate("/plan");
@@ -65,8 +68,8 @@ export default function Quiz() {
       }
     >
       {!isEmailStep && q && copy && (
-        <div key={q.id} className="pt-8">
-          <h1 className="animate-fade-up text-3xl leading-tight [text-wrap:balance] sm:text-5xl">{copy.title}</h1>
+        <div key={q.id} className="pt-6 sm:pt-8">
+          <h1 className="animate-fade-up text-[1.9rem] leading-tight [text-wrap:balance] sm:text-5xl">{copy.title}</h1>
           {copy.subtitle && <p className="mt-3 animate-fade-up text-muted [animation-delay:.05s]">{copy.subtitle}</p>}
 
           <div className={`stagger mt-10 grid gap-3 ${q.options.length === 4 && !q.multi ? "sm:grid-cols-2" : ""}`}>
@@ -77,7 +80,7 @@ export default function Quiz() {
                 <button
                   key={o.id}
                   onClick={() => choose(o.id)}
-                  className={`flex items-center gap-4 rounded-3xl border px-6 py-5 text-left text-lg transition-all duration-300 ${
+                  className={`flex min-h-[64px] items-center gap-4 rounded-3xl border px-5 py-4 text-left text-[17px] transition-all duration-300 sm:px-6 sm:py-5 sm:text-lg ${
                     active
                       ? "scale-[1.01] border-ink bg-ink text-cream shadow-soft"
                       : "border-white/70 bg-white/70 hover:-translate-y-0.5 hover:border-rose/60 hover:bg-white"
@@ -100,7 +103,7 @@ export default function Quiz() {
           </div>
 
           {q.multi && (
-            <Button className="mt-8 w-full sm:w-auto" disabled={selected.length === 0} onClick={() => setStep(step + 1)}>
+            <Button className="sticky bottom-[calc(16px+env(safe-area-inset-bottom,0px))] mt-8 w-full shadow-soft sm:static sm:w-auto sm:shadow-none" disabled={selected.length === 0} onClick={() => setStep(step + 1)}>
               {t.quiz.continue} <Arrow />
             </Button>
           )}
@@ -109,7 +112,7 @@ export default function Quiz() {
 
       {isEmailStep && (
         <form onSubmit={submitEmail} className="stagger pt-8">
-          <p className="eyebrow">{t.quiz.emailEyebrow}</p>
+          <p className="eyebrow text-rose">✓ {t.quiz.emailEyebrow}</p>
           <h1 className="mt-3 text-3xl leading-tight sm:text-5xl">{t.quiz.emailTitle}</h1>
           <p className="mt-3 text-muted">{t.quiz.emailText}</p>
           <div className="mt-10 space-y-3">
@@ -132,11 +135,15 @@ export default function Quiz() {
             />
           </div>
           <div>
-            <Button type="submit" className="mt-8 w-full sm:w-auto">
+            <Button type="submit" className="mt-6 w-full sm:w-auto">
               {t.quiz.submit} <Arrow />
             </Button>
           </div>
           <p className="mt-4 text-xs text-muted">{t.quiz.privacy}</p>
+          <div className="mt-8 rounded-3xl bg-blush/50 p-4 text-sm">
+            <p>{t.urgency.quizNudge}</p>
+            <FoundingCountdown className="mt-3" />
+          </div>
         </form>
       )}
     </FunnelLayout>

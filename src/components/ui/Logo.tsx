@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 
+/** Brand name — never translated, in any language. */
+export const BRAND = "Soft Club Wellness";
+
 export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
@@ -17,9 +20,12 @@ export function LogoMark({ className = "h-7 w-7" }: { className?: string }) {
 
 export function Logo({ to = "/" }: { to?: string }) {
   return (
-    <Link to={to} className="flex items-center gap-2 text-xl tracking-tight text-ink">
+    <Link to={to} translate="no" className="notranslate flex items-center gap-2 text-ink" aria-label={BRAND}>
       <LogoMark />
-      <span className="font-medium">soft club</span>
+      <span className="flex flex-col leading-none">
+        <span className="text-lg font-medium tracking-tight sm:text-xl">soft club</span>
+        <span className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.32em] text-muted">wellness</span>
+      </span>
     </Link>
   );
 }

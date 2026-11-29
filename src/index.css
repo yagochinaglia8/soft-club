@@ -79,7 +79,7 @@
   position: absolute;
   inset: 0;
   width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
   animation: shine 3.6s ease-in-out infinite;
   z-index: -1;
 }
@@ -111,14 +111,18 @@
   font-variation-settings: "SOFT" 100, "WONK" 0;
 }
 
+/*
+ * Many Windows PCs have "Animation effects" turned off, which sets prefers-reduced-motion.
+ * We keep the gentle animations (fades, counters, marquee, shine) and only switch off
+ * large movements (parallax, zoom, drifting, spinning).
+ */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-  }
-  .reveal { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
+  .reveal { transform: translateY(12px); }
+  .animate-kenburns,
+  .animate-drift,
+  .animate-spin,
+  .animate-float { animation: none !important; }
 }
 
 .draw {

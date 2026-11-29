@@ -3,6 +3,9 @@ import { useEffect, useRef, useState, type ElementType, type ReactNode, type CSS
 const prefersReduced = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
+/** Fades and counters are gentle, so they run for everyone (only parallax respects reduced motion). */
+const noFades = () => typeof window === "undefined";
+
 /** Fades + lifts its children in when they scroll into view. */
 export function Reveal({
   children,
@@ -22,7 +25,7 @@ export function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReduced() || !("IntersectionObserver" in window)) {
+    if (!el || noFades() || !("IntersectionObserver" in window)) {
       setShown(true);
       return;
     }
@@ -53,11 +56,11 @@ export function Reveal({
 /** Counts a number up from 0 once it scrolls into view. */
 export function CountUp({ to, duration = 1400, className = "" }: { to: number; duration?: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(prefersReduced() ? to : 0);
+  const [value, setValue] = useState(0);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || prefersReduced()) {
+    if (!el || !("IntersectionObserver" in window)) {
       setValue(to);
       return;
     }

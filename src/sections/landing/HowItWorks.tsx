@@ -8,7 +8,7 @@ const TONES = ["lilac", "rose", "sage"] as const;
 export function HowItWorks() {
   const { t } = useI18n();
   return (
-    <section id="how" className="scroll-mt-24 py-24 lg:py-32">
+    <section id="how" className="scroll-mt-24 py-20 lg:py-32">
       <div className="container-soft">
         <SectionHeading eyebrow={t.how.eyebrow} title1={t.how.title1} title2={t.how.title2} aside={t.how.aside} />
         <div className="grid gap-5 md:grid-cols-3">

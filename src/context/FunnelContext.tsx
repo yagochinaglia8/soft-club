@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { PlanId } from "@/data/plans";
+import type { PlanId, UpsellId } from "@/data/plans";
 
 export type Answers = Record<string, string[]>;
 
@@ -10,6 +10,10 @@ export type FunnelState = {
   plan: PlanId;
   orderBump: boolean;
   upsellAccepted: boolean | null;
+  /** When the quiz was finished (ms) — starts the real quiz-bonus timer */
+  quizDoneAt: number | null;
+  /** In-app upsells bought (demo) */
+  owned: UpsellId[];
 };
 
 const INITIAL: FunnelState = {
@@ -19,6 +23,8 @@ const INITIAL: FunnelState = {
   plan: "monthly",
   orderBump: false,
   upsellAccepted: null,
+  quizDoneAt: null,
+  owned: [],
 };
 
 const STORAGE_KEY = "softclub:funnel";

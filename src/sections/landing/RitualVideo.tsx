@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n";
 export function RitualVideo() {
   const { t } = useI18n();
   return (
-    <section className="py-24 lg:py-32">
+    <section className="py-16 lg:py-32">
       <div className="container-soft">
         <div className="relative overflow-hidden rounded-[2.75rem] bg-ink p-3 text-cream sm:p-4">
           <div className="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-center">
@@ -41,8 +41,8 @@ export function RitualVideo() {
                   </li>
                 ))}
               </ul>
-              <Button to="/quiz" variant="soft" className="mt-8">
-                {t.hero.cta} <Arrow />
+              <Button to="/quiz" variant="soft" className="mt-8 w-full sm:w-auto">
+                {t.ritual.cta} <Arrow />
               </Button>
             </Reveal>
           </div>

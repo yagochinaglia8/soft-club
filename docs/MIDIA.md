@@ -17,13 +17,13 @@ ambientes calmos (quarto, banheiro claro, varanda, sala com plantas). Nada de es
 | `images/ritual-poster.jpg` | Capa do vídeo do ritual | 16:9, 1920×1080 | Frame do vídeo acima |
 | `images/step-1.jpg` | Como funciona · passo 1 | 4:3, 1200×900 | Mão segurando o celular com o quiz aberto, café ao lado |
 | `images/step-2.jpg` | Como funciona · passo 2 | 4:3, 1200×900 | Mulher sorrindo olhando o plano no celular, sofá/manta |
-| `images/step-3.jpg` | Como funciona · passo 3 | 4:3, 1200×900 | Mulher fazendo o ritual no tapete, celular apoiado |
-| `images/pillar-skin.jpg` | Pilar Pele & Rosto | 4:3, 1200×900 | Close de yoga facial / massagem com as mãos |
-| `images/pillar-sleep.jpg` | Pilar Sono | 4:3, 1200×900 | Cama arrumada, luz de abajur, mulher relaxando |
-| `images/pillar-move.jpg` | Pilar Força Suave | 4:3, 1200×900 | Alongamento/mobilidade em casa |
-| `images/pillar-mind.jpg` | Pilar Mente Calma | 4:3, 1200×900 | Respiração de olhos fechados, luz suave |
-| `images/pillar-nourish.jpg` | Pilar Nutrir | 4:3, 1200×900 | Prato colorido simples / mãos preparando comida |
-| `images/pillar-energy.jpg` | Pilar Energia | 4:3, 1200×900 | Caminhada ao sol / varanda de manhã |
+| `images/step-3.jpg` | Como funciona · passo 3 | 4:3, 1200×900 | Mulher fazendo a rotina no tapete, celular apoiado |
+| `images/pillar-face.jpg` | Rotina Yoga Facial | 4:3, 1200×900 | Close de exercício de yoga facial (mãos no rosto, luz da janela) |
+| `images/pillar-massage.jpg` | Rotina Drenagem Facial | 4:3, 1200×900 | Massagem facial com as mãos / gua sha, pele com óleo |
+| `images/pillar-pilates.jpg` | Rotina Pilates para o Glow | 4:3, 1200×900 | Pilates no tapete, em casa, roupa clara, postura bonita |
+| `images/pillar-stretch.jpg` | Rotina Alongar & Soltar | 4:3, 1200×900 | Alongamento de pescoço e ombros, expressão relaxada |
+| `images/pillar-sleep.jpg` | Rotina Sono da Beleza | 4:3, 1200×900 | Cama arrumada, luz de abajur, mulher relaxando |
+| `images/pillar-nourish.jpg` | Rotina Comida Glow | 4:3, 1200×900 | Prato colorido simples / mãos preparando comida |
 | `images/gallery-1.jpg` | Galeria (foto grande) | 4:5, 1200×1500 | Foto-hero de lifestyle: manhã lenta, chá, janela |
 | `images/gallery-2.jpg` | Galeria | 1:1, 1000×1000 | Detalhe de pele/glow |
 | `images/gallery-3.jpg` | Galeria (vertical) | 4:5, 1000×1250 | Corpo em movimento suave |

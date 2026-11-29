@@ -15,7 +15,7 @@ const TILES = [
 export function Gallery() {
   const { t } = useI18n();
   return (
-    <section className="py-24 lg:py-32">
+    <section className="py-20 lg:py-32">
       <div className="container-soft">
         <SectionHeading
           eyebrow={t.gallery.eyebrow}

@@ -1,23 +1,28 @@
 import { QUIZ } from "@/data/quiz";
-import { PILLARS, type Pillar, type PillarId } from "@/data/pillars";
+import { PILLARS, pillarById, type Pillar, type PillarId } from "@/data/pillars";
 import type { Answers } from "@/context/FunnelContext";
 
-/** Turns quiz answers into a personal plan: focus pillars, Soft Score and daily minutes. */
+/**
+ * Turns quiz answers into a personal plan.
+ * Always 3 routines: face yoga + one more skin routine + one body routine that helps the skin
+ * (≈70% face, 30% body), plus a glow score and the daily minutes.
+ */
 export function buildPlan(answers: Answers) {
-  const weight: Record<PillarId, number> = { skin: 0, sleep: 0, move: 0, mind: 0, nourish: 0, energy: 0 };
+  const weight: Record<PillarId, number> = { face: 1, massage: 0, pilates: 0, stretch: 0, sleep: 0, nourish: 0 };
   let score = 40;
 
   for (const q of QUIZ) {
     for (const optId of answers[q.id] ?? []) {
       const opt = q.options.find((o) => o.id === optId);
-      opt?.pillars?.forEach((p) => (weight[p] += q.id === "concerns" ? 2 : 1));
+      opt?.pillars?.forEach((p) => (weight[p] += q.id === "mirror" ? 2 : 1));
       score += opt?.score ?? 0;
     }
   }
 
-  const ranked = [...PILLARS].sort((a, b) => weight[b.id] - weight[a.id]);
-  const focus: Pillar[] = ranked.filter((p) => weight[p.id] > 0).slice(0, 3);
-  while (focus.length < 3) focus.push(ranked[focus.length]);
+  const byWeight = (a: Pillar, b: Pillar) => weight[b.id] - weight[a.id];
+  const secondSkin = PILLARS.filter((p) => p.id !== "face" && (p.skin || p.id === "sleep" || p.id === "nourish")).sort(byWeight)[0];
+  const body = PILLARS.filter((p) => p.id === "pilates" || p.id === "stretch").sort(byWeight)[0];
+  const focus: Pillar[] = [pillarById("face"), secondSkin, body];
 
   return {
     focus,

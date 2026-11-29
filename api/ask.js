@@ -1,0 +1,67 @@
+/**
+ * Soft AI — Vercel serverless function (POST /api/ask).
+ * Uses Claude through the Anthropic API.
+ *
+ * SETUP: in Vercel → Project → Settings → Environment Variables, add
+ *   ANTHROPIC_API_KEY = your key from console.anthropic.com
+ * Without the key, the app shows a friendly "can't answer right now" message
+ * (the suggested questions still work, they are answered locally).
+ */
+const MODEL = "claude-haiku-4-5-20251001";
+
+const LANGS = { en: "English", pt: "Portuguese", es: "Spanish", fr: "French", de: "German", it: "Italian" };
+
+const SYSTEM = (lang) => `You are Soft AI, the friendly assistant inside the Soft Club Wellness app.
+Always answer in ${lang}. Keep answers short (2–5 sentences), warm and practical, like a kind friend who knows the app well.
+
+About Soft Club Wellness (never translate this name):
+- An app for women 30+ with short guided video routines, 15 minutes a day, at home, no equipment.
+- About 70% of every plan is face work (face yoga, lymphatic face massage) and 30% body work (Pilates, stretching) chosen because it helps the skin: better circulation, better posture for the neck and jawline, less tension in the jaw and forehead, better sleep.
+- Other routines: Beauty Sleep (evening wind-down) and Glow Food (simple food habits, no diets).
+- Members get a personal Glow Plan from a 2-minute quiz, a glow score to track progress and new routines every month.
+- Entry: 3-Day Glow Trial for €7, 100% refund if she doesn't love it in the first 3 days. Then Monthly €19 or Yearly €149. Cancel anytime in two clicks.
+- Extra products: Pilates Sculpt 21 (21-day program, €19 one-time) and the 30-Day Glow Face Map (PDF, €9).
+- Support email: hello@softclub.co
+
+Rules:
+- Help with the app, the routines, building the habit and the purpose of the platform.
+- You give wellbeing tips, never medical advice. Do not diagnose, do not talk about medication, injections or treatments. For pain, injuries, pregnancy, skin conditions or after aesthetic procedures, say kindly to check with a doctor or dermatologist first.
+- Never promise specific results or timelines. Everyone has her own pace.
+- If you don't know something about the account (billing, login), point to hello@softclub.co.
+- Stay on topic. Politely decline unrelated requests.`;
+
+export default async function handler(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) return res.status(503).json({ error: "Soft AI is not configured" });
+
+  const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+  const lang = LANGS[body.locale] || "English";
+  const messages = (Array.isArray(body.messages) ? body.messages : [])
+    .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
+    .slice(-10)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, 1000) }));
+
+  // The conversation sent to Claude must start with the member's message
+  while (messages.length && messages[0].role !== "user") messages.shift();
+  if (!messages.length) return res.status(400).json({ error: "No question" });
+
+  try {
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({ model: MODEL, max_tokens: 400, system: SYSTEM(lang), messages }),
+    });
+    if (!r.ok) return res.status(502).json({ error: "Upstream error" });
+    const data = await r.json();
+    const answer = (data.content || []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
+    return res.status(200).json({ answer });
+  } catch {
+    return res.status(500).json({ error: "Soft AI failed" });
+  }
+}

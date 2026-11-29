@@ -11,7 +11,7 @@ import { useI18n } from "@/i18n";
 export function AppPreview() {
   const { t } = useI18n();
   return (
-    <section id="app" className="scroll-mt-24 py-24 lg:py-32">
+    <section id="app" className="scroll-mt-24 py-20 lg:py-32">
       <div className="container-soft">
         <SectionHeading eyebrow={t.app.eyebrow} title1={t.app.title1} title2={t.app.title2} aside={t.app.aside} />
 
@@ -71,13 +71,22 @@ export function AppPreview() {
                 </div>
               </div>
               <div className="grid grid-cols-3 gap-3">
-                <ProgramCard title={t.app.programs.morning} progress="3 / 5" tone="rose" shape="lotus" />
-                <ProgramCard title={t.app.programs.rest} progress="1 / 5" tone="lilac" shape="wave" />
-                <ProgramCard title={t.app.programs.strength} progress="0 / 5" tone="sage" shape="peak" />
+                <ProgramCard title={t.app.programs.glowFace} progress="3 / 5" tone="rose" shape="lotus" />
+                <ProgramCard title={t.app.programs.dePuff} progress="1 / 5" tone="peach" shape="orb" />
+                <ProgramCard title={t.app.programs.pilates} progress="0 / 5" tone="sage" shape="peak" />
               </div>
               <RhythmGauge value={3.8} />
             </div>
           </div>
+        </Reveal>
+
+        <Reveal delay={150} className="mx-auto mt-6 max-w-xl space-y-2.5 sm:mt-8">
+          <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-muted">
+            <span className="grid h-6 w-6 place-items-center rounded-full bg-lavender text-[11px] text-ink">AI</span>
+            {t.app.aiLabel}
+          </p>
+          <p className="ml-auto w-fit max-w-[85%] rounded-3xl rounded-br-md bg-ink px-4 py-3 text-[15px] text-cream">{t.app.aiQ}</p>
+          <p className="w-fit max-w-[85%] rounded-3xl rounded-bl-md bg-white px-4 py-3 text-[15px] shadow-soft">{t.app.aiA}</p>
         </Reveal>
       </div>
     </section>

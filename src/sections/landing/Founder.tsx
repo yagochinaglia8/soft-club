@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n";
 export function Founder() {
   const { t } = useI18n();
   return (
-    <section className="bg-shell/60 py-24 lg:py-32">
+    <section className="bg-shell/60 py-20 lg:py-32">
       <div className="container-soft grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <Reveal className="relative mx-auto w-full max-w-md">
           <Photo

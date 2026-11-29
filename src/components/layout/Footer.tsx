@@ -20,7 +20,7 @@ export function Footer() {
         </div>
       </div>
       <p className="container-soft mt-10 text-xs text-muted/80">
-        © {new Date().getFullYear()} Soft Club. {t.footer.disclaimer}
+        © {new Date().getFullYear()} <span translate="no">Soft Club Wellness</span>. {t.footer.disclaimer}
       </p>
     </footer>
   );

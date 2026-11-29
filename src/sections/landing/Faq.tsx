@@ -6,7 +6,7 @@ export function Faq() {
   const { t } = useI18n();
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="scroll-mt-24 py-24 lg:py-32">
+    <section id="faq" className="scroll-mt-24 py-20 lg:py-32">
       <div className="container-soft max-w-4xl">
         <SectionHeading eyebrow={t.faq.eyebrow} title1={t.faq.title} />
         <div className="divide-y divide-line border-y border-line">
