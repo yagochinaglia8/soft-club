@@ -13,7 +13,7 @@ import { useI18n } from "@/i18n";
 export function PhotoRoutine() {
   const { t } = useI18n();
   const [step, setStep] = useState(0);
-  const steps = t.photoRoutine.steps;
+  const steps = t.routines["face-wake"].steps;
 
   useEffect(() => {
     const id = setInterval(() => setStep((s) => (s + 1) % steps.length), 3200);
@@ -30,7 +30,7 @@ export function PhotoRoutine() {
               <div className="rounded-[2.6rem] bg-white/10 p-2.5">
                 <div className="overflow-hidden rounded-[2.1rem] bg-cream text-ink">
                   <div className="flex items-center justify-between px-4 pb-2 pt-4 text-[11px] text-muted">
-                    <span>{t.pillars.items.face.ritual}</span>
+                    <span>{t.routines["face-wake"].title}</span>
                     <span>{t.photoRoutine.stepLabel.replace("{n}", String(step + 1)).replace("{total}", String(steps.length))}</span>
                   </div>
                   <div className="mx-4 flex gap-1">
@@ -41,7 +41,7 @@ export function PhotoRoutine() {
                   <div className="relative mx-4 mt-3 aspect-[4/5] overflow-hidden rounded-2xl">
                     {steps.map((s, i) => (
                       <div key={s.title} className={`absolute inset-0 transition-opacity duration-700 ${i === step ? "opacity-100" : "opacity-0"}`}>
-                        <Photo file={`routines/face-wake-${i + 1}.jpg`} ratio="4:5" tone={(["rose", "peach", "lilac"] as const)[i % 3]} className="absolute inset-0" />
+                        <Photo file={`routines/face-wake-${i + 1}.jpg`} ratio="4:5" tone={(["rose", "peach", "lilac", "sage"] as const)[i % 4]} className="absolute inset-0" />
                       </div>
                     ))}
                     <span className="absolute right-3 top-3 rounded-full bg-white/85 px-2.5 py-1 text-[11px] tabular-nums">00:40</span>
