@@ -5,13 +5,13 @@ const COLORS = {
   sage: "#BFDCC4",
 };
 
-/** Large, very soft background glow (CSS blur — no clipping edges). */
+/** Large, very soft background glow — a radial gradient only (no CSS blur filter, which is costly to animate). */
 export function Glow({ tone = "lilac", className = "" }: { tone?: keyof typeof COLORS; className?: string }) {
   return (
     <div
       aria-hidden="true"
       className={`pointer-events-none rounded-full ${className}`}
-      style={{ background: `radial-gradient(circle, ${COLORS[tone]} 0%, transparent 70%)`, filter: "blur(40px)" }}
+      style={{ background: `radial-gradient(circle, ${COLORS[tone]} 0%, ${COLORS[tone]}66 35%, transparent 68%)` }}
     />
   );
 }

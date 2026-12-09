@@ -10,10 +10,14 @@ export type FunnelState = {
   plan: PlanId;
   orderBump: boolean;
   upsellAccepted: boolean | null;
-  /** When the quiz was finished (ms) — starts the real quiz-bonus timer */
-  quizDoneAt: number | null;
+  /** When she opened the skin analysis (ms) — starts the real 20-minute bonus timer */
+  analysisStartAt: number | null;
   /** In-app upsells bought (demo) */
   owned: UpsellId[];
+  /** App: routines completed (routine ids), favourites and daily check-ins (demo, stored on the device) */
+  done: string[];
+  favorites: string[];
+  checkins: { date: string; mood: number; sleep: number; puffy: number }[];
 };
 
 const INITIAL: FunnelState = {
@@ -23,8 +27,11 @@ const INITIAL: FunnelState = {
   plan: "monthly",
   orderBump: false,
   upsellAccepted: null,
-  quizDoneAt: null,
+  analysisStartAt: null,
   owned: [],
+  done: [],
+  favorites: [],
+  checkins: [],
 };
 
 const STORAGE_KEY = "softclub:funnel";

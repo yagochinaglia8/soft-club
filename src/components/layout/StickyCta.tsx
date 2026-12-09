@@ -7,12 +7,20 @@ export function StickyCta() {
   const { t } = useI18n();
   const [show, setShow] = useState(false);
   useEffect(() => {
+    let raf = 0;
     const onScroll = () => {
-      const nearEnd = window.innerHeight + window.scrollY > document.body.scrollHeight - 600;
-      setShow(window.scrollY > 700 && !nearEnd);
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const nearEnd = window.innerHeight + window.scrollY > document.body.scrollHeight - 600;
+        setShow(window.scrollY > 700 && !nearEnd);
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
@@ -23,7 +31,7 @@ export function StickyCta() {
     >
       <div className="glass flex items-center justify-between gap-3 rounded-full py-2 pl-5 pr-2 shadow-soft">
         <span className="text-sm text-ink">{t.sticky.text}</span>
-        <Button to="/quiz" className="!px-5 !py-2.5 text-sm">
+        <Button to="/analysis" className="!px-5 !py-2.5 text-sm">
           {t.sticky.cta} <Arrow />
         </Button>
       </div>

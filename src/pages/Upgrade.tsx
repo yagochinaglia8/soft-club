@@ -8,15 +8,17 @@ import { planById } from "@/data/plans";
 import { track } from "@/lib/analytics";
 import { fmt, useI18n } from "@/i18n";
 
-/** One-click upsell shown after purchase: monthly → yearly. */
+/** One-click upsell shown after purchase: monthly → lifetime access. */
 export default function Upgrade() {
   const navigate = useNavigate();
   const { t, money } = useI18n();
   const { update } = useFunnel();
-  const yearly = planById("yearly");
+  const lifetime = planById("lifetime");
+  const monthly = planById("monthly");
+  const months = Math.ceil(lifetime.price / monthly.price);
 
   const accept = () => {
-    update({ plan: "yearly", upsellAccepted: true });
+    update({ plan: "lifetime", upsellAccepted: true });
     track("upsell_accept");
     navigate("/welcome");
   };
@@ -33,19 +35,17 @@ export default function Upgrade() {
         <h1 className="mx-auto mt-4 max-w-lg text-4xl leading-tight [text-wrap:balance] sm:text-5xl">
           <Accent>{t.upgrade.title}</Accent>
         </h1>
-        <p className="mx-auto mt-4 max-w-md text-muted">{t.upgrade.text}</p>
+        <p className="mx-auto mt-4 max-w-md text-muted">{fmt(t.upgrade.text, { months })}</p>
 
         <div className="relative mx-auto mt-10 max-w-md overflow-hidden rounded-5xl bg-white p-8 shadow-soft">
           <Blob tone="lilac" shape="lotus" blur={6} className="absolute inset-x-0 -top-10 mx-auto h-64 w-64 animate-breathe opacity-90" />
           <div className="relative pt-36">
             <span className="rounded-full bg-blush px-3 py-1 text-xs">{t.upgrade.saving}</span>
             <p className="mt-4 font-display text-5xl font-light">
-              {money(yearly.price)}
-              <span className="text-lg text-muted">{t.pricing.year}</span>
+              {money(lifetime.price)}
+              <span className="text-lg text-muted">{t.pricing.once}</span>
             </p>
-            <p className="mt-1 text-sm text-muted">
-              {fmt(t.pricing.perDay, { value: money(yearly.perDay) })} · {t.pricing.plans.yearly.note}
-            </p>
+            <p className="mt-1 text-sm text-muted">{t.pricing.plans.lifetime.note}</p>
           </div>
         </div>
 

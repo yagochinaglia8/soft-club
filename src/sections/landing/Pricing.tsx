@@ -31,7 +31,7 @@ export function Pricing() {
               <span className="grid h-6 w-6 place-items-center rounded-full bg-mint text-xs text-ink">✓</span>
               {t.pricing.guarantee}
             </p>
-            <Button to="/quiz" variant="glow" className="relative mt-8 w-full sm:w-auto">
+            <Button to="/analysis" variant="glow" className="relative mt-8 w-full sm:w-auto">
               {t.pricing.trialCta} <Arrow />
             </Button>
           </Reveal>
@@ -48,10 +48,11 @@ export function Pricing() {
                 <p className="text-xs uppercase tracking-[0.2em] text-muted">{copy.name}</p>
                 <p className="mt-6 font-display text-5xl font-light">
                   {money(p.price)}
-                  <span className="text-lg text-muted">{p.period === "month" ? t.pricing.month : t.pricing.year}</span>
+                  <span className="text-lg text-muted">{p.period === "month" ? t.pricing.month : t.pricing.once}</span>
                 </p>
                 <p className="mt-1 text-sm text-muted">
-                  {fmt(t.pricing.perDay, { value: money(p.perDay) })} · {copy.note}
+                  {p.perDay ? `${fmt(t.pricing.perDay, { value: money(p.perDay) })} · ` : ""}
+                  {copy.note}
                 </p>
                 <ul className="mt-7 space-y-3 text-[15px]">
                   {t.pricing.features.map((f) => (

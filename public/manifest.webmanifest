@@ -1,0 +1,16 @@
+{
+  "name": "Soft Club Wellness",
+  "short_name": "Soft Club",
+  "description": "Your glow in 15 minutes a day: face yoga, face massage, Pilates and stretching in real photos, step by step.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F1FB",
+  "theme_color": "#FAF7F4",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

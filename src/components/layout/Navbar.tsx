@@ -48,7 +48,7 @@ export function Navbar() {
         </ul>
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          <Button to="/quiz" className="!px-4 !py-2.5 text-sm sm:!px-5">
+          <Button to="/analysis" className="!hidden whitespace-nowrap !px-4 !py-2.5 text-sm sm:!inline-flex sm:!px-5">
             {t.nav.cta}
           </Button>
         </div>

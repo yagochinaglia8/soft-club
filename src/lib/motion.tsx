@@ -13,12 +13,15 @@ export function Reveal({
   as: Tag = "div",
   className = "",
   style,
+  from = "up",
 }: {
   children: ReactNode;
   delay?: number;
   as?: ElementType;
   className?: string;
   style?: CSSProperties;
+  /** "up" rises into place (default), "down" drops into place from above */
+  from?: "up" | "down";
 }) {
   const ref = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
@@ -45,7 +48,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      className={`reveal ${shown ? "reveal-in" : ""} ${className}`}
+      className={`reveal ${from === "down" ? "reveal-down" : ""} ${shown ? "reveal-in" : ""} ${className}`}
       style={{ ...style, transitionDelay: `${delay}ms` }}
     >
       {children}
@@ -90,15 +93,21 @@ export function CountUp({ to, duration = 1400, className = "" }: { to: number; d
   );
 }
 
-/** Small parallax offset based on scroll position (disabled for reduced motion). */
-export function useParallax(speed = 0.08) {
-  const [y, setY] = useState(0);
+/**
+ * Parallax without re-rendering React: moves the element with a CSS transform on scroll (rAF-throttled).
+ * Disabled for reduced motion.
+ */
+export function useParallaxRef<T extends HTMLElement>(speed = 0.08) {
+  const ref = useRef<T>(null);
   useEffect(() => {
     if (prefersReduced()) return;
     let raf = 0;
     const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => setY(window.scrollY * speed));
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (ref.current) ref.current.style.transform = `translate3d(0, ${window.scrollY * speed}px, 0)`;
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -106,5 +115,42 @@ export function useParallax(speed = 0.08) {
       cancelAnimationFrame(raf);
     };
   }, [speed]);
-  return y;
+  return ref;
+}
+
+/**
+ * Scroll progress (0 → 1) of an element through the viewport, written to a CSS variable (--p)
+ * and passed to a callback, without React re-renders.
+ */
+export function useScrollProgress<T extends HTMLElement>(onProgress?: (p: number) => void, start = 0.85, end = 0.35) {
+  const ref = useRef<T>(null);
+  const cb = useRef(onProgress);
+  cb.current = onProgress;
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // 0 when the top reaches `start` of the viewport, 1 when the bottom reaches `end`
+      const total = r.height + vh * (start - end);
+      const p = Math.min(1, Math.max(0, (vh * start - r.top) / total));
+      el.style.setProperty("--p", p.toFixed(3));
+      cb.current?.(p);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [start, end]);
+  return ref;
 }

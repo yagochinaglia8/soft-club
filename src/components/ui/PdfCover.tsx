@@ -4,7 +4,7 @@ import { GotaGlow } from "./Logo";
  * Product cover in the brand style (brand book p.25 · "Glow Face Map"):
  * pastel Glow background, wordmark, Fraunces title with an italic word, drop seal at the foot.
  */
-export function PdfCover({ title, tag = "PDF", className = "" }: { title: string; tag?: string; className?: string }) {
+export function PdfCover({ title, tag = "PDF", className = "", mini = false }: { title: string; tag?: string; className?: string; mini?: boolean }) {
   const words = title.split(" ");
   const last = words.pop();
   return (
@@ -17,9 +17,9 @@ export function PdfCover({ title, tag = "PDF", className = "" }: { title: string
         soft <em>club</em>
       </p>
       <p className="mt-[14%] font-sans text-[clamp(4px,0.6vw,6px)] font-semibold uppercase tracking-[0.2em] text-ink/70">{tag}</p>
-      <p className="mt-[4%] font-display text-[clamp(8px,1.4vw,12px)] font-light leading-[1.05] text-ink">
+      {!mini && <p className="mt-[4%] font-display text-[clamp(8px,1.4vw,12px)] font-light leading-[1.05] text-ink">
         {words.join(" ")} <em>{last}</em>
-      </p>
+      </p>}
       <span className="absolute bottom-[7%] right-[8%] grid h-[26%] w-[34%] place-items-center rounded-full border border-ink/40">
         <GotaGlow className="h-[55%] w-[50%]" tone="ink" />
       </span>

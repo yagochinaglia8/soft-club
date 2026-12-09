@@ -4,10 +4,9 @@ import { useFunnel } from "@/context/FunnelContext";
 import { FunnelLayout } from "@/components/layout/FunnelLayout";
 import { Button } from "@/components/ui/Button";
 import { PdfCover } from "@/components/ui/PdfCover";
-import { QuizBonusBar } from "@/components/ui/Countdown";
-import { ORDER_BUMP_PRICE, TRIAL_PRICE, planById } from "@/data/plans";
+import { BONUSES, ORDER_BUMP_PRICE, TRIAL_PRICE, planById } from "@/data/plans";
 import { track } from "@/lib/analytics";
-import { pad, splitTime, useQuizBonus } from "@/lib/urgency";
+import { pad, splitTime, useAnalysisTimer } from "@/lib/urgency";
 import { fmt, useI18n } from "@/i18n";
 import { Icon } from "@/components/ui/Icon";
 
@@ -20,7 +19,7 @@ export default function Checkout() {
   const { t, money, locale } = useI18n();
   const { state, update } = useFunnel();
   const [loading, setLoading] = useState(false);
-  const bonus = useQuizBonus();
+  const bonus = useAnalysisTimer();
   const plan = planById(state.plan);
   const bumpPrice = bonus.bumpPrice;
   const total = TRIAL_PRICE + (state.orderBump ? bumpPrice : 0);
@@ -28,7 +27,7 @@ export default function Checkout() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    track("purchase", { value: total, plan: plan.id, bump: state.orderBump, bumpPrice });
+    track("purchase", { value: total, plan: plan.id, bump: state.orderBump, bumpPrice, bonuses: bonus.active });
     if (state.orderBump && !state.owned.includes("map")) update({ owned: [...state.owned, "map"] });
     setTimeout(() => navigate(plan.id === "monthly" ? "/upgrade" : "/welcome"), 900);
   };
@@ -38,14 +37,14 @@ export default function Checkout() {
   const left = splitTime(bonus.left);
 
   return (
-    <FunnelLayout top={<QuizBonusBar />}>
+    <FunnelLayout timer>
       <div className="mb-6 rounded-2xl bg-butter/70 px-4 py-3 text-center text-xs text-ink/70">{t.checkout.demo}</div>
       <form onSubmit={handleSubmit} className="stagger grid gap-8 md:grid-cols-[1.3fr_1fr]">
         <div className="min-w-0">
           <h1 className="text-4xl">{t.checkout.title}</h1>
           <div className="mt-6 space-y-3">
-            <input id="checkout-name" required autoComplete="given-name" placeholder={t.quiz.name} value={state.name} onChange={(e) => update({ name: e.target.value })} className={input} />
-            <input id="checkout-email" required type="email" autoComplete="email" inputMode="email" placeholder={t.quiz.email} value={state.email} onChange={(e) => update({ email: e.target.value })} className={input} />
+            <input id="checkout-name" required autoComplete="given-name" placeholder={t.analysis.name} value={state.name} onChange={(e) => update({ name: e.target.value })} className={input} />
+            <input id="checkout-email" required type="email" autoComplete="email" inputMode="email" placeholder={t.analysis.email} value={state.email} onChange={(e) => update({ email: e.target.value })} className={input} />
           </div>
 
           <p className="mt-8 text-sm text-muted">{t.checkout.payment}</p>
@@ -95,13 +94,15 @@ export default function Checkout() {
           <p className="text-lg">{t.checkout.summary}</p>
           <div className="mt-5 space-y-3 text-sm">
             <Row label={t.offerNames.trial} value={money(TRIAL_PRICE)} />
+            {bonus.active &&
+              BONUSES.map((id, i) => <Row key={id} label={`${t.bonuses.label}: ${t.bonuses.items[i].title}`} value={t.bonuses.free} />)}
             {state.orderBump && <Row label={`${t.offerNames.bump} (${t.offerNames.bumpFormat})`} value={money(bumpPrice)} />}
             <div className="border-t border-line pt-3">
               <Row label={t.checkout.dueToday} value={money(total)} strong />
             </div>
           </div>
           <p className="mt-4 text-xs leading-relaxed text-muted">
-            {fmt(t.checkout.after, { plan: planName, price: money(plan.price), period: plan.period === "month" ? t.pricing.month : t.pricing.year })}
+            {fmt(t.checkout.after, { plan: planName, price: money(plan.price), period: plan.period === "month" ? t.pricing.month : t.pricing.once })}
           </p>
           <Button type="submit" className="mt-6 w-full" disabled={loading}>
             {loading ? t.checkout.processing : fmt(t.checkout.pay, { price: money(total) })}

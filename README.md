@@ -34,14 +34,14 @@ soft-club/
 │   ├── sections/landing/    # seções da landing (Hero, Problem, Pillars, Pricing...)
 │   ├── pages/               # uma página por etapa do funil
 │   ├── i18n/                # idiomas: detecção automática + textos (locales/en, pt, es, fr, de, it)
-│   ├── data/                # estrutura: quiz (pontuação), pilares, preços, depoimentos
+│   ├── data/                # estrutura: análise de pele (16 perguntas), rotinas em fotos, pilares, preços, depoimentos
 │   ├── context/             # estado do funil (respostas, plano, order bump...)
 │   └── lib/                 # lógica do plano, tracking, helpers
 ├── tailwind.config.js       # paleta pastel e animações
 └── vercel.json              # build + rewrite SPA
 ```
 
-**Textos: `src/i18n/locales/`. Preços e pontuação do quiz: `src/data/`. Fotos/vídeos: `public/`.**
+**Textos: `src/i18n/locales/`. Preços, análise de pele e rotinas: `src/data/`. Fotos: `public/images/`. Banco da Soft AI: `api/_kb.js`.**
 
 ## Idiomas (tradução automática)
 O site detecta o idioma do celular/navegador e mostra em **EN, PT, ES, FR, DE ou IT** (padrão: inglês).
@@ -77,7 +77,7 @@ nas variáveis de ambiente da Vercel (veja `docs/FUNIL.md`). Código em `api/ask
 ## Urgência e escassez
 Configuradas em `src/data/urgency.ts` e sempre verdadeiras (regra da UE). Detalhes em `docs/FUNIL.md`.
 
-## Fotos e vídeos
+## Fotos (rotinas em fotos reais, passo a passo)
 Coloque arquivos reais em `public/images/` e `public/videos/` com os nomes da lista em
 `docs/MIDIA.md` (também em `public/images/README.md`). Enquanto faltar um arquivo, aparece um espaço reservado pastel com o nome dele.
 

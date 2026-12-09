@@ -17,7 +17,7 @@ export function FinalCta() {
               {rich(t.finalCta.title)}
             </h2>
             <p className="mt-4 text-[15px] text-muted">{t.finalCta.text}</p>
-            <Button to="/quiz" className="mt-8 w-full !px-8 !py-4 text-base sm:w-auto">
+            <Button to="/analysis" className="mt-8 w-full !px-8 !py-4 text-base sm:w-auto">
               {t.finalCta.cta} <Arrow />
             </Button>
           </div>
