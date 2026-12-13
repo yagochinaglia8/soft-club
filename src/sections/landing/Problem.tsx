@@ -1,13 +1,14 @@
-import { Blob } from "@/components/ui/Blob";
+import { Photo } from "@/components/ui/Media";
 import { Sparkle } from "@/components/ui/Sparkle";
 import { Reveal } from "@/lib/motion";
 import { rich } from "@/components/ui/Accent";
 import { useI18n } from "@/i18n";
 
+/** Photos: public/images/problem-1.jpg (morning), problem-2.jpg (afternoon), problem-3.jpg (night), 4:5. */
 const CARDS = [
-  { tone: "peach" as const, shape: "wave" as const, offset: "" },
-  { tone: "lilac" as const, shape: "lotus" as const, offset: "sm:mt-10" },
-  { tone: "rose" as const, shape: "peak" as const, offset: "sm:mt-20" },
+  { tone: "peach" as const, offset: "" },
+  { tone: "lilac" as const, offset: "sm:mt-10" },
+  { tone: "rose" as const, offset: "sm:mt-20" },
 ];
 
 /** Identification: the everyday moments she recognises herself in. */
@@ -32,8 +33,9 @@ export function Problem() {
           {CARDS.map((c, i) => (
             <Reveal key={i} delay={i * 140} className={`w-[72%] shrink-0 snap-center sm:w-auto ${c.offset}`}>
               <div className="group relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-white shadow-soft transition-transform duration-700 hover:-translate-y-2 sm:rounded-5xl">
-                <Blob tone={c.tone} shape={c.shape} blur={7} className="absolute inset-0 h-full w-full scale-110 transition-transform duration-[1.4s] group-hover:rotate-6 group-hover:scale-125" />
-                <p className="absolute bottom-5 left-5 right-5 text-lg leading-snug text-ink/85">{t.problem.cards[i]}</p>
+                <Photo file={`problem-${i + 1}.jpg`} ratio="4:5" tone={c.tone} className="absolute inset-0 transition-transform duration-[1.4s] group-hover:scale-105" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/70 via-ink/25 to-transparent" />
+                <p className="absolute bottom-5 left-5 right-5 text-lg font-medium leading-snug text-white drop-shadow">{t.problem.cards[i]}</p>
               </div>
             </Reveal>
           ))}
