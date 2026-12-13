@@ -1,6 +1,6 @@
 /* Soft Club Wellness service worker: makes the app installable and keeps the shell and
    routine photos available offline. Network first for pages, cache first for images. */
-const CACHE = "softclub-v2";
+const CACHE = "softclub-v3";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/app", "/manifest.webmanifest", "/icon-512.png"])).catch(() => {}));
@@ -22,18 +22,18 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (url.pathname.startsWith("/images/") || url.pathname.startsWith("/assets/")) {
+    // Network first (new photos show up right away), cache only real files, cache as offline fallback
     e.respondWith(
-      caches.match(req).then(
-        (hit) =>
-          hit ||
-          fetch(req).then((res) => {
-            if (res.ok) {
-              const copy = res.clone();
-              caches.open(CACHE).then((c) => c.put(req, copy));
-            }
-            return res;
-          })
-      )
+      fetch(req)
+        .then((res) => {
+          const type = res.headers.get("content-type") || "";
+          if (res.ok && !type.includes("text/html")) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
   }
 });
