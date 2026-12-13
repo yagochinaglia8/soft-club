@@ -194,7 +194,7 @@ export default function AppHome() {
                       const fav = m.state.favorites.includes(r.id);
                       return (
                         <div key={r.id} className="relative w-[58%] shrink-0 snap-start sm:w-[220px]">
-                          <button onClick={() => start(r)} className="block w-full text-left">
+                          <button onClick={() => start(r)} className="relative block w-full text-left">
                             <Photo file={stepPhoto(r.id, 1)} ratio="4:5" tone={r.tone} bare className="aspect-[4/5] w-full rounded-3xl" />
                             <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px]">{routineMinutes(r)} min</span>
                           </button>

@@ -2,8 +2,7 @@ import { useEffect, useRef } from "react";
 import { UPSELLS, type UpsellId } from "@/data/plans";
 import { useFunnel } from "@/context/FunnelContext";
 import { Button } from "@/components/ui/Button";
-import { PdfCover } from "@/components/ui/PdfCover";
-import { Blob } from "@/components/ui/Blob";
+import { Photo } from "@/components/ui/Media";
 import { track } from "@/lib/analytics";
 import { fmt, useI18n } from "@/i18n";
 
@@ -40,20 +39,11 @@ export function UpsellSheet({ id, onClose }: { id: UpsellId | null; onClose: () 
       <button className="absolute inset-0 animate-[fadeUp_.2s_ease-out_both] bg-ink/40 backdrop-blur-sm" onClick={onClose} aria-label={t.upsells.close} />
       <div className="relative w-full max-w-md animate-[fadeUp_.35s_cubic-bezier(.2,.7,.2,1)_both] rounded-t-[2rem] bg-cream p-6 pb-[calc(24px+env(safe-area-inset-bottom,0px))] shadow-soft sm:rounded-[2rem] sm:pb-6">
         <span className="mx-auto mb-5 block h-1 w-10 rounded-full bg-line sm:hidden" />
-        <div className="flex gap-4">
-          {id === "map" ? (
-            <PdfCover title={copy.name} className="w-20 self-start" />
-          ) : (
-            <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-gradient-to-b from-sage to-blush">
-              <Blob tone="sage" shape="peak" blur={5} className="absolute inset-0 h-full w-full translate-y-3" />
-              <span className="absolute left-2 top-2 rounded bg-ink px-1 text-[8px] text-cream">21</span>
-            </div>
-          )}
-          <div>
-            <p className="eyebrow">{t.upsells.eyebrow}</p>
-            <p className="mt-1 text-2xl leading-tight">{copy.name}</p>
-            <p className="text-xs text-muted">{copy.tag}</p>
-          </div>
+        <Photo file={UPSELLS[id].image} ratio="16:9" tone={id === "map" ? "lilac" : "sage"} className="aspect-[16/9] w-full rounded-2xl" />
+        <div className="mt-4">
+          <p className="eyebrow">{t.upsells.eyebrow}</p>
+          <p className="mt-1 text-2xl leading-tight">{copy.name}</p>
+          <p className="text-xs text-muted">{copy.tag}</p>
         </div>
         <p className="mt-4 text-[15px] leading-relaxed text-muted">{copy.text}</p>
         <ul className="mt-4 space-y-2 text-[15px]">
