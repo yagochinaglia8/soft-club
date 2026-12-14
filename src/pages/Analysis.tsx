@@ -10,6 +10,7 @@ import { Icon } from "@/components/ui/Icon";
 import { ExitPopup, useExitIntent } from "@/components/funnel/ExitPopup";
 import { rich } from "@/components/ui/Accent";
 import { track } from "@/lib/analytics";
+import { TRIAL_PRICE } from "@/data/plans";
 import { fmt, useI18n } from "@/i18n";
 
 const TOTAL_Q = QUESTIONS.length;
@@ -17,10 +18,11 @@ const TOTAL_Q = QUESTIONS.length;
 /** The skin analysis: 16 questions, 3 short insight cards, then her name and email. */
 export default function Analysis() {
   const navigate = useNavigate();
-  const { t } = useI18n();
+  const { t, money } = useI18n();
   const { state, update } = useFunnel();
   const [step, setStep] = useState(0);
   const exit = useExitIntent(true);
+  const [idle, setIdle] = useState(false);
 
   // Start the real 20-minute bonus timer the first time she opens the analysis
   useEffect(() => {
@@ -34,6 +36,13 @@ export default function Analysis() {
   const qIndex = STEPS.slice(0, Math.min(step + 1, STEPS.length)).filter((s) => s.kind === "question").length;
   const left = Math.max(1, TOTAL_Q - qIndex + (current?.kind === "question" ? 1 : 0));
 
+  // 35 seconds on the same step: gentle nudge to keep going
+  useEffect(() => {
+    setIdle(false);
+    const id = setTimeout(() => setIdle(true), 35_000);
+    return () => clearTimeout(id);
+  }, [step]);
+
   const next = () => setStep((s) => Math.min(STEPS.length, s + 1));
   const back = () => (step === 0 ? exit.requestOpen() : setStep(step - 1));
 
@@ -41,6 +50,7 @@ export default function Analysis() {
     const selected = state.answers[qId] ?? [];
     const nextSel = multi ? (selected.includes(optId) ? selected.filter((s) => s !== optId) : [...selected, optId]) : [optId];
     update({ answers: { ...state.answers, [qId]: nextSel } });
+    setIdle(false);
     if (!multi) setTimeout(next, 260);
   };
 
@@ -116,15 +126,27 @@ export default function Analysis() {
         </form>
       )}
 
-      <ExitPopup
-        open={exit.open}
-        left={left}
-        onStay={() => exit.setOpen(false)}
-        onLeave={() => {
-          exit.setOpen(false);
-          navigate("/");
-        }}
-      />
+      <ExitPopup open={exit.open} left={left} onStay={() => exit.setOpen(false)} />
+
+      {idle && !exit.open && (
+        <div className="fixed inset-x-3 bottom-[calc(88px+env(safe-area-inset-bottom,0px))] z-50 mx-auto max-w-md animate-[fadeUp_.4s_cubic-bezier(.2,.7,.2,1)_both] rounded-3xl bg-ink p-5 text-cream shadow-soft sm:bottom-6" role="status">
+          <div className="flex items-start gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream"><GotaGlow className="h-6 w-5" /></span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[15px] font-semibold">{t.idle.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-cream/75">{fmt(t.idle.text, { n: left, price: money(TRIAL_PRICE) })}</p>
+              <div className="mt-3 flex gap-1">
+                {Array.from({ length: STEPS.length + 1 }, (_, i) => (
+                  <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= step ? "bg-glow" : "bg-white/20"}`} />
+                ))}
+              </div>
+            </div>
+          </div>
+          <Button variant="glow" className="mt-4 w-full" onClick={() => setIdle(false)}>
+            {t.idle.cta}
+          </Button>
+        </div>
+      )}
     </FunnelLayout>
   );
 }
@@ -176,13 +198,20 @@ function QuestionView({
         })}
       </div>
       {multi && (
-        <Button
-          className="sticky bottom-[calc(16px+env(safe-area-inset-bottom,0px))] mt-8 w-full shadow-soft sm:static sm:w-auto sm:shadow-none"
-          disabled={selected.length === 0}
-          onClick={onContinue}
-        >
-          {t.analysis.continue} <Arrow />
-        </Button>
+        <>
+          {/* Phone: floating button, bottom center, as soon as she picks the first option */}
+          {selected.length > 0 && (
+            <div className="fixed inset-x-0 bottom-[calc(16px+env(safe-area-inset-bottom,0px))] z-40 flex justify-center px-4 sm:hidden">
+              <Button className="w-full max-w-sm animate-[fadeUp_.3s_cubic-bezier(.2,.7,.2,1)_both] shadow-[0_18px_40px_-12px_rgba(31,26,36,.55)]" onClick={onContinue}>
+                {t.analysis.continue} ({selected.length}) <Arrow />
+              </Button>
+            </div>
+          )}
+          <div className="h-24 sm:hidden" />
+          <Button className="mt-8 hidden sm:inline-flex" disabled={selected.length === 0} onClick={onContinue}>
+            {t.analysis.continue} <Arrow />
+          </Button>
+        </>
       )}
     </div>
   );

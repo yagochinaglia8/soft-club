@@ -25,14 +25,11 @@ export function useExitIntent(enabled: boolean) {
     };
     // Back-button trap on phones
     window.history.pushState({ softExit: true }, "");
+    // The back button never leaves the funnel: it keeps her on the page and shows the popup again
     const onPop = () => {
-      if (!shown.current) {
-        shown.current = true;
-        setOpen(true);
-        window.history.pushState({ softExit: true }, "");
-      } else {
-        window.history.back();
-      }
+      shown.current = true;
+      setOpen(true);
+      window.history.pushState({ softExit: true }, "");
     };
     document.addEventListener("mouseout", onLeave);
     window.addEventListener("popstate", onPop);
@@ -45,7 +42,7 @@ export function useExitIntent(enabled: boolean) {
   return { open, setOpen, requestOpen: () => setOpen(true) };
 }
 
-export function ExitPopup({ open, left, onStay, onLeave }: { open: boolean; left: number; onStay: () => void; onLeave: () => void }) {
+export function ExitPopup({ open, left, onStay, onLeave }: { open: boolean; left: number; onStay: () => void; onLeave?: () => void }) {
   const { t, money } = useI18n();
   if (!open) return null;
   return (
@@ -60,9 +57,11 @@ export function ExitPopup({ open, left, onStay, onLeave }: { open: boolean; left
         <Button variant="glow" className="mt-6 w-full" onClick={onStay}>
           {t.analysis.exit.stay}
         </Button>
-        <button onClick={onLeave} className="mt-2 w-full py-2 text-sm text-muted">
-          {t.analysis.exit.leave}
-        </button>
+        {onLeave && (
+          <button onClick={onLeave} className="mt-2 w-full py-2 text-sm text-muted">
+            {t.analysis.exit.leave}
+          </button>
+        )}
       </div>
     </div>
   );

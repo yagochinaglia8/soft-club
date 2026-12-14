@@ -316,10 +316,10 @@ export const KB = [
     id: "billing-trial",
     topic: "billing",
     keywords: ["trial", "teste", "7", "refund", "reembolso", "devolucao", "money back", "garantia", "essai", "rembourse", "erstattung", "rimborso", "prueba"],
-    q: "How do the 3 day trial and refund work?",
+    q: "How do the first month and the refund work?",
     a: {
-      en: "You pay €7 for full access for 3 days. If you don’t love it, send one email to hello@softclub.co within those 3 days and you get 100% back. If you stay, your plan starts on day 4.",
-      pt: "Você paga €7 e tem acesso completo por 3 dias. Se não amar, mande um e-mail para hello@softclub.co dentro desses 3 dias e recebe 100% de volta. Se ficar, o seu plano começa no dia 4.",
+      en: "Your first month costs €7 with full access. From the second month it’s €19 a month, cancel anytime. If you don’t love it, send one email to hello@softclub.co within the first 3 days and you get 100% back.",
+      pt: "O seu primeiro mês custa €7, com acesso completo. A partir do segundo mês são €19 por mês, e você cancela quando quiser. Se não amar, mande um e-mail para hello@softclub.co nos 3 primeiros dias e recebe 100% de volta.",
     },
   },
   {
@@ -328,8 +328,8 @@ export const KB = [
     keywords: ["price", "preco", "monthly", "mensal", "lifetime", "vitalicio", "plans", "planos", "cost", "custa", "prix", "preis", "prezzo", "precio", "assinatura", "subscription"],
     q: "What plans are there?",
     a: {
-      en: "After the trial you can choose Monthly at €19 a month, cancel anytime, or Lifetime access at €97, paid once and yours forever with no subscription.",
-      pt: "Depois do teste você escolhe o Mensal por €19 ao mês, cancele quando quiser, ou o Acesso vitalício por €97, pago uma vez e seu para sempre, sem assinatura.",
+      en: "The first month is €7. After that you can stay on Monthly at €19 a month, cancel anytime, or switch to Lifetime access at €97, paid once and yours forever with no subscription.",
+      pt: "O primeiro mês é €7. Depois você fica no Mensal por €19 ao mês, cancele quando quiser, ou passa para o Acesso vitalício por €97, pago uma vez e seu para sempre, sem assinatura.",
     },
   },
   {
@@ -401,6 +401,280 @@ export const KB = [
     a: {
       en: "No, it’s a wellbeing and lifestyle program. Soft AI shares wellbeing tips, not medical advice. For any health question, your doctor or dermatologist is the right person.",
       pt: "Não, é um programa de bem-estar e estilo de vida. A Soft AI dá dicas de bem-estar, não orientação médica. Para qualquer questão de saúde, o seu médico ou dermatologista é a pessoa certa.",
+    },
+  },
+  /* ---------- Products and ingredients ---------- */
+  {
+    id: "retinol",
+    topic: "products",
+    keywords: ["retinol", "retinoid", "retinoide", "retinal", "tretinoin", "tretinoina", "vitamin a", "vitamina a"],
+    q: "What does retinol do?",
+    a: {
+      en: "Retinol is a form of vitamin A that helps skin renew itself, so texture, fine lines and dark spots look softer over time. Start slowly: 2 nights a week, a pea sized amount, at night only, then sunscreen every morning. It can sting or peel at first. Avoid it if you are pregnant or breastfeeding, and ask your dermatologist if your skin is very sensitive.",
+      pt: "O retinol é uma forma de vitamina A que ajuda a pele a se renovar, e com o tempo a textura, as linhas finas e as manchas ficam mais suaves. Comece devagar: 2 noites por semana, uma quantidade do tamanho de uma ervilha, só à noite, e protetor solar toda manhã. No começo pode arder ou descamar. Evite se estiver grávida ou amamentando, e fale com o seu dermatologista se a pele for muito sensível.",
+    },
+  },
+  {
+    id: "vitamin-c",
+    topic: "products",
+    keywords: ["vitamin c", "vitamina c", "ascorbic", "ascorbico", "antioxidant", "antioxidante", "vit c", "vitamine c"],
+    q: "What is vitamin C for?",
+    a: {
+      en: "Vitamin C is an antioxidant that helps protect skin from daily stress like sun and pollution and gives a brighter, more even look. Use it in the morning before your moisturiser and sunscreen. Keep it closed and away from light, because it oxidises.",
+      pt: "A vitamina C é um antioxidante que ajuda a proteger a pele do estresse do dia, como sol e poluição, e deixa o tom mais iluminado e uniforme. Use de manhã, antes do hidratante e do protetor solar. Guarde bem fechada e longe da luz, porque ela oxida.",
+    },
+  },
+  {
+    id: "niacinamide",
+    topic: "products",
+    keywords: ["niacinamide", "niacinamida", "vitamin b3", "vitamina b3", "pores", "poros", "vitamin c or niacinamide", "vitamina c ou niacinamida"],
+    q: "Vitamin C or niacinamide?",
+    a: {
+      en: "Both are lovely and can live in the same routine. Vitamin C is best in the morning for brightness and protection. Niacinamide is gentle, helps balance oil, the look of pores and redness, and works morning or night. If your skin is sensitive, start with niacinamide.",
+      pt: "As duas são ótimas e podem estar na mesma rotina. A vitamina C funciona melhor de manhã, para luminosidade e proteção. A niacinamida é gentil, ajuda a equilibrar a oleosidade, o aspecto dos poros e a vermelhidão, e pode ser usada de manhã ou à noite. Se a sua pele é sensível, comece pela niacinamida.",
+    },
+  },
+  {
+    id: "hyaluronic",
+    topic: "products",
+    keywords: ["hyaluronic", "hialuronico", "acido hialuronico", "hyaluronique", "hyaluron", "ialuronico", "hydration serum", "serum hidratante"],
+    q: "What is hyaluronic acid for?",
+    a: {
+      en: "Hyaluronic acid holds water in the skin, so it looks plumper and fresher. Apply it on slightly damp skin and seal it with a moisturiser, especially in dry air. It suits almost every skin type.",
+      pt: "O ácido hialurônico segura água na pele, e ela fica com aspecto mais cheio e fresco. Aplique com a pele levemente úmida e finalize com um hidratante, principalmente em ambientes secos. Combina com quase todos os tipos de pele.",
+    },
+  },
+  {
+    id: "ceramides",
+    topic: "products",
+    keywords: ["ceramide", "ceramida", "barrier", "barreira", "repair", "reparar", "tight", "repuxando"],
+    q: "What are ceramides?",
+    a: {
+      en: "Ceramides are part of your skin’s natural barrier. Creams with ceramides help skin hold water and feel less tight, which is lovely for dry or sensitive skin and after too many active products.",
+      pt: "As ceramidas fazem parte da barreira natural da pele. Cremes com ceramidas ajudam a pele a segurar água e a repuxar menos, o que é ótimo para pele seca ou sensível e depois de usar muitos ativos.",
+    },
+  },
+  {
+    id: "acids",
+    topic: "products",
+    keywords: ["aha", "bha", "glycolic", "glicolico", "salicylic", "salicilico", "exfoliant", "esfoliante", "peeling", "acid", "acido", "lactic", "latico"],
+    q: "Should I use exfoliating acids?",
+    a: {
+      en: "Gentle exfoliating acids can help with dullness and texture. AHAs (like lactic or glycolic) work on the surface, BHA (salicylic) goes into pores and suits oily skin. Once or twice a week is enough to start, not on the same night as retinol, and always sunscreen the next day.",
+      pt: "Ácidos esfoliantes suaves ajudam com a pele opaca e a textura. Os AHAs (como lático ou glicólico) agem na superfície, o BHA (salicílico) entra nos poros e combina com pele oleosa. Uma ou duas vezes por semana basta para começar, nunca na mesma noite do retinol, e sempre protetor solar no dia seguinte.",
+    },
+  },
+  {
+    id: "peptides",
+    topic: "products",
+    keywords: ["peptide", "peptideo", "peptides", "firming cream", "creme firmador", "anti aging cream", "creme anti idade"],
+    q: "Do peptide creams work?",
+    a: {
+      en: "Peptides are gentle ingredients that can help skin feel firmer and smoother, and they are easy to combine with other products. They work best as part of a simple routine with sunscreen, sleep and your face routines, not as a miracle on their own.",
+      pt: "Os peptídeos são ingredientes gentis que podem ajudar a pele a parecer mais firme e lisa, e combinam facilmente com outros produtos. Funcionam melhor dentro de uma rotina simples com protetor solar, sono e as suas rotinas faciais, não como milagre sozinhos.",
+    },
+  },
+  {
+    id: "spf-types",
+    topic: "products",
+    keywords: ["mineral", "chemical", "quimico", "fisico", "spf 30", "spf 50", "fps 30", "fps 50", "which sunscreen", "qual protetor", "reapply", "reaplicar"],
+    q: "Which sunscreen should I choose?",
+    a: {
+      en: "The best sunscreen is the one you enjoy using every day. Choose broad spectrum SPF 30 or 50. Mineral filters suit sensitive skin; light fluid textures suit oily skin. Use about two fingers for face and neck and reapply when you spend time outside.",
+      pt: "O melhor protetor solar é o que você gosta de usar todo dia. Escolha amplo espectro, FPS 30 ou 50. Filtros minerais combinam com pele sensível; texturas leves e fluidas combinam com pele oleosa. Use cerca de dois dedos para rosto e pescoço e reaplique quando ficar ao ar livre.",
+    },
+  },
+  {
+    id: "product-order",
+    topic: "products",
+    keywords: ["order", "ordem", "layering", "camadas", "which first", "qual primeiro", "sequence", "sequencia"],
+    q: "In which order do I apply my products?",
+    a: {
+      en: "From thinnest to thickest: cleanser, toner or essence, serum, eye cream, moisturiser, and sunscreen as the last step in the morning. At night, skip sunscreen and use your treatment (like retinol) before the moisturiser.",
+      pt: "Do mais leve para o mais denso: limpeza, tônico ou essência, sérum, creme dos olhos, hidratante, e protetor solar como último passo de manhã. À noite, sem protetor, e o tratamento (como retinol) antes do hidratante.",
+    },
+  },
+  /* ---------- Skin types and concerns ---------- */
+  {
+    id: "dry-skin",
+    topic: "skin",
+    keywords: ["dry skin", "pele seca", "dry", "seca", "flaky", "descamando", "peau seche", "trockene haut", "pelle secca", "piel seca"],
+    q: "How do I care for dry skin?",
+    a: {
+      en: "Use a gentle cream cleanser, a hydrating serum on damp skin and a richer moisturiser with ceramides. Avoid very hot water. Facial oil works well during the face routines. Drink water through the day and use sunscreen every morning.",
+      pt: "Use uma limpeza suave em creme, um sérum hidratante na pele úmida e um hidratante mais nutritivo com ceramidas. Evite água muito quente. Um óleo facial funciona bem durante as rotinas de rosto. Beba água ao longo do dia e use protetor toda manhã.",
+    },
+  },
+  {
+    id: "oily-skin",
+    topic: "skin",
+    keywords: ["oily skin", "pele oleosa", "oily", "oleosa", "shiny", "brilho", "greasy", "peau grasse", "fettige haut", "pelle grassa", "piel grasa", "acne"],
+    q: "My skin is oily. What should I do?",
+    a: {
+      en: "Oily skin still needs moisture. Use a gentle gel cleanser, a light moisturiser and a fluid sunscreen. Niacinamide can help balance shine, and a BHA once or twice a week helps pores. Don’t over cleanse: it can make skin produce more oil.",
+      pt: "Pele oleosa também precisa de hidratação. Use uma limpeza suave em gel, um hidratante leve e um protetor fluido. A niacinamida ajuda a equilibrar o brilho, e um BHA uma ou duas vezes por semana ajuda os poros. Não lave demais: isso pode fazer a pele produzir mais óleo.",
+    },
+  },
+  {
+    id: "combo-skin",
+    topic: "skin",
+    keywords: ["combination", "mista", "combo", "t zone", "zona t", "mixte", "mischhaut", "mista"],
+    q: "How do I care for combination skin?",
+    a: {
+      en: "Treat zones gently: a light moisturiser everywhere, a little extra cream on dry cheeks, and keep the T zone light. Niacinamide suits most combination skin. Use oil only during the massage, in a thin layer.",
+      pt: "Cuide por zonas, com delicadeza: um hidratante leve no rosto todo, um pouco mais de creme nas bochechas secas, e a zona T mais leve. A niacinamida combina com a maioria das peles mistas. Use óleo só na massagem, numa camada fina.",
+    },
+  },
+  {
+    id: "mature-skin",
+    topic: "skin",
+    keywords: ["mature", "madura", "menopause", "menopausa", "50", "60", "aging", "envelhecimento", "flacidez", "sagging"],
+    q: "What changes for skin after 50?",
+    a: {
+      en: "Skin often gets drier and thinner and loses some firmness as hormones change. Richer creams, gentle cleansing, daily sunscreen and steady face routines help a lot. Be patient with actives like retinol and start slowly. Your doctor can help if you notice big changes.",
+      pt: "Com as mudanças hormonais, a pele costuma ficar mais seca, mais fina e perde um pouco de firmeza. Cremes mais nutritivos, limpeza suave, protetor diário e rotinas faciais constantes ajudam muito. Tenha paciência com ativos como o retinol e comece devagar. O seu médico pode ajudar se notar mudanças grandes.",
+    },
+  },
+  {
+    id: "dark-circles",
+    topic: "skin",
+    keywords: ["dark circles", "olheira", "olheiras", "cernes", "augenringe", "occhiaie", "ojeras", "under eye", "baixo dos olhos"],
+    q: "What helps dark circles?",
+    a: {
+      en: "Sleep, less salt at night and the Bright eyes routine help when circles come from tiredness or puffiness. A cool compress in the morning feels lovely. Some circles are genetic or come from pigment, and those change less, so be kind to yourself.",
+      pt: "Sono, menos sal à noite e a rotina Olhar descansado ajudam quando a olheira vem do cansaço ou do inchaço. Uma compressa fria de manhã é uma delícia. Algumas olheiras são genéticas ou de pigmento, e essas mudam menos, então seja gentil com você.",
+    },
+  },
+  {
+    id: "dull-skin",
+    topic: "skin",
+    keywords: ["dull", "opaca", "sem brilho", "glow", "radiance", "luminosidade", "terne", "fahl", "spenta", "apagada"],
+    q: "My skin looks dull. What can I do?",
+    a: {
+      en: "Dull skin usually loves circulation, hydration and gentle exfoliation. Do your morning face routine and lymphatic massage, drink water, add vitamin C in the morning and a gentle exfoliant once a week. Sleep shows up here too.",
+      pt: "A pele opaca costuma amar circulação, hidratação e esfoliação suave. Faça a rotina facial da manhã e a massagem linfática, beba água, use vitamina C de manhã e um esfoliante suave uma vez por semana. O sono também aparece aqui.",
+    },
+  },
+  {
+    id: "routine-puffy-eyes",
+    topic: "routine",
+    keywords: ["which routine", "qual rotina", "best routine", "melhor rotina", "puffy eyes", "olhos inchados"],
+    q: "Which routine is best for puffy eyes?",
+    a: {
+      en: "Start with Depuff drainage (4 minutes), then Bright eyes. Always gentle pressure, from the centre of the face out to the ears and down the neck. A glass of water and sleeping with your head slightly raised help too.",
+      pt: "Comece pela Drenagem para desinchar (4 minutos) e depois o Olhar descansado. Sempre com pressão leve, do centro do rosto para as orelhas e descendo pelo pescoço. Um copo de água e dormir com a cabeça um pouco elevada também ajudam.",
+    },
+  },
+  /* ---------- Stress, sleep and feelings ---------- */
+  {
+    id: "stressed",
+    topic: "calm",
+    keywords: ["stress", "stressed", "estressada", "estresse", "stressee", "gestresst", "stressata", "estresada", "tense", "tensa", "long day", "dia longo", "dia dificil", "hard day"],
+    q: "I’m very stressed today",
+    a: {
+      en: "I’m sorry today feels heavy 🤍 Let’s take one minute together: drop your shoulders, unclench your jaw, and breathe in for 4, out for 6, five times. Then, if you can, do the 5 minute neck and jaw release. You don’t need to fix everything today, just this moment.",
+      pt: "Sinto muito que o dia esteja pesado 🤍 Vamos tirar um minuto juntas: solte os ombros, relaxe a mandíbula e respire inspirando em 4 e soltando em 6, cinco vezes. Depois, se der, faça os 5 minutos de alívio de pescoço e mandíbula. Você não precisa resolver tudo hoje, só este momento.",
+    },
+  },
+  {
+    id: "anxious",
+    topic: "calm",
+    keywords: ["anxious", "ansiosa", "ansiedade", "anxiety", "panic", "panico", "nervous", "nervosa", "worried", "preocupada", "angoisse", "angst", "ansia", "ansiedad"],
+    q: "I feel anxious",
+    a: {
+      en: "Thank you for telling me. Try this: name 5 things you can see, 4 you can touch, 3 you can hear. Then breathe slowly with a longer exhale. Movement helps too, even a short stretch. If anxiety stays with you most days, talking to a doctor or therapist can really help, you deserve that support.",
+      pt: "Obrigada por me contar. Tente assim: diga 5 coisas que você vê, 4 que você pode tocar, 3 que você ouve. Depois respire devagar, soltando o ar por mais tempo. Movimento também ajuda, mesmo um alongamento curto. Se a ansiedade aparece na maioria dos dias, conversar com um médico ou psicólogo pode ajudar muito, você merece esse apoio.",
+    },
+  },
+  {
+    id: "cant-sleep",
+    topic: "calm",
+    keywords: ["can't sleep", "cant sleep", "nao consigo dormir", "insomnia", "insonia", "awake", "acordada", "sem sono", "ne dors pas", "nicht schlafen", "non riesco a dormire", "no puedo dormir"],
+    q: "I can’t sleep",
+    a: {
+      en: "Let’s make it softer. Put your phone face down away from you, dim the light, and try legs up the wall for 3 minutes. Then the 4 7 8 breath: in for 4, hold 7, out for 8, four times. If you’re still awake after 20 minutes, get up for a calm activity and come back when sleepy. If it happens often, talk to your doctor.",
+      pt: "Vamos deixar mais leve. Vire o celular para baixo e deixe longe, diminua a luz e fique 3 minutos com as pernas na parede. Depois a respiração 4 7 8: inspire em 4, segure 7, solte em 8, quatro vezes. Se depois de 20 minutos continuar acordada, levante para algo calmo e volte quando sentir sono. Se acontece com frequência, fale com o seu médico.",
+    },
+  },
+  {
+    id: "breathing",
+    topic: "calm",
+    keywords: ["breathing exercise", "exercicio de respiracao", "teach me to breathe", "me ensina a respirar", "box breathing", "respiracao quadrada", "calm down", "acalmar"],
+    q: "Teach me a breathing exercise",
+    a: {
+      en: "Box breathing: breathe in for 4, hold for 4, breathe out for 4, hold for 4. Repeat 4 rounds, shoulders soft, jaw loose. If holding feels uncomfortable, simply breathe in for 4 and out for 6.",
+      pt: "Respiração quadrada: inspire em 4, segure 4, solte em 4, segure 4. Repita 4 vezes, ombros soltos, mandíbula relaxada. Se segurar o ar ficar desconfortável, só inspire em 4 e solte em 6.",
+    },
+  },
+  {
+    id: "self-esteem",
+    topic: "calm",
+    keywords: ["don't like", "nao gosto", "ugly", "feia", "old", "velha", "mirror", "espelho", "self esteem", "autoestima", "insecure", "insegura", "hate my face", "odeio meu rosto"],
+    q: "I don’t like what I see in the mirror",
+    a: {
+      en: "That feeling is so common, and it doesn’t mean something is wrong with you 🤍 Your face carries your life, your laughs and your tired days. Today, try looking for one thing you like, even small. Then give your face 5 minutes of care. Change is gentle and it comes with care, not with criticism.",
+      pt: "Esse sentimento é muito comum e não quer dizer que tem algo errado com você 🤍 O seu rosto carrega a sua vida, as suas risadas e os seus dias cansados. Hoje, tente encontrar uma coisa que você gosta, mesmo pequena. Depois dê 5 minutos de cuidado ao seu rosto. A mudança é gentil e vem com cuidado, não com crítica.",
+    },
+  },
+  {
+    id: "overwhelmed",
+    topic: "calm",
+    keywords: ["overwhelmed", "sobrecarregada", "exhausted", "exausta", "burnout", "cansada demais", "no time for me", "sem tempo para mim", "tired of everything", "cansada de tudo"],
+    q: "I feel overwhelmed",
+    a: {
+      en: "When everything feels like too much, make the next step tiny. Today, just 5 minutes: the morning face routine or a slow stretch. That counts. Rest is part of care too. If this heaviness lasts or grows, please reach out to someone you trust or a professional.",
+      pt: "Quando tudo parece demais, deixe o próximo passo bem pequeno. Hoje, só 5 minutos: a rotina facial da manhã ou um alongamento lento. Isso conta. Descansar também é cuidado. Se esse peso continuar ou aumentar, procure alguém de confiança ou um profissional.",
+    },
+  },
+  {
+    id: "crisis",
+    topic: "safety",
+    keywords: ["hurt myself", "me machucar", "suicide", "suicidio", "kill myself", "me matar", "end my life", "acabar com a minha vida", "not worth living", "nao vale a pena viver", "self harm", "automutilacao"],
+    q: "I’m thinking about hurting myself",
+    a: {
+      en: "I’m really glad you told me, and I’m sorry you’re feeling this much pain. You deserve support right now from a real person. Please contact your local emergency number (112 in Europe) or a crisis line in your country, or reach out to someone you trust and tell them how you feel. You don’t have to go through this alone.",
+      pt: "Fico muito feliz que você me contou, e sinto muito que esteja sentindo tanta dor. Você merece apoio agora, de uma pessoa de verdade. Ligue para o número de emergência do seu país (112 na Europa) ou para uma linha de apoio emocional (no Brasil, o CVV atende pelo 188, a qualquer hora), ou fale com alguém de confiança sobre como você está. Você não precisa passar por isso sozinha.",
+    },
+  },
+  /* ---------- App features ---------- */
+  {
+    id: "medals-leagues",
+    topic: "platform",
+    keywords: ["medal", "medalha", "medalhas", "league", "liga", "ligas", "level", "nivel", "points", "pontos", "ranking"],
+    q: "How do medals and leagues work?",
+    a: {
+      en: "You earn points for routines, full plan days, check ins, streaks and day photos. Points raise your level, from Seed to Soft Icon, a journey of many months. Leagues, from Bronze to Diamond, follow your points this month, so a new month is a fresh start. Medals mark special moments, like your first week in a row.",
+      pt: "Você ganha pontos com rotinas, dias de plano completos, check ins, sequências e fotos do dia. Os pontos sobem o seu nível, de Semente a Soft Icon, uma jornada de muitos meses. As ligas, de Bronze a Diamante, seguem os seus pontos do mês, então cada mês é um recomeço. As medalhas marcam momentos especiais, como a primeira semana seguida.",
+    },
+  },
+  {
+    id: "day-photo",
+    topic: "platform",
+    keywords: ["photo", "foto", "story", "stories", "instagram", "share", "compartilhar", "tag", "gallery", "galeria"],
+    q: "How does the day photo work?",
+    a: {
+      en: "When you finish a program day, tap Take my photo. The app adds your day tag (like 02/21) and the words soft club, in Stories size. Save it to your gallery or share it to Instagram Stories. Your photos stay on your phone and also appear in your profile.",
+      pt: "Quando terminar um dia de programa, toque em Tirar minha foto. O app coloca a tag do dia (como 02/21) e o nome soft club, no tamanho dos Stories. Salve na galeria ou compartilhe nos Stories do Instagram. As fotos ficam no seu celular e aparecem também no seu perfil.",
+    },
+  },
+  {
+    id: "notifications",
+    topic: "platform",
+    keywords: ["notification", "notificacao", "notificacoes", "reminder", "lembrete", "alert", "aviso"],
+    q: "How do I turn on reminders?",
+    a: {
+      en: "Tap your profile picture, open Settings and turn on Reminders, then choose the time. For the best experience, install the app on your home screen first. You’ll also find all updates in the bell at the top.",
+      pt: "Toque na sua foto de perfil, abra Configurações e ative os Lembretes, depois escolha o horário. Para funcionar melhor, instale o app na tela inicial antes. Você também encontra todas as novidades no sininho lá em cima.",
+    },
+  },
+  {
+    id: "language",
+    topic: "platform",
+    keywords: ["language", "idioma", "lingua", "english", "portugues", "spanish", "espanhol", "change language", "mudar idioma"],
+    q: "How do I change the language?",
+    a: {
+      en: "Tap your profile picture, open Settings and choose your language. The whole app changes right away: English, Português, Español, Français, Deutsch or Italiano.",
+      pt: "Toque na sua foto de perfil, abra Configurações e escolha o idioma. O app inteiro muda na hora: English, Português, Español, Français, Deutsch ou Italiano.",
     },
   },
 ];

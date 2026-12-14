@@ -35,7 +35,7 @@ export function InstallSheet({ open, onClose }: { open: boolean; onClose: () => 
   );
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={t.install.title}>
+    <div className="fixed inset-0 z-[95] flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={t.install.title}>
       <button className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={onClose} aria-label={t.upsells.close} />
       <div className="relative w-full max-w-md animate-[fadeUp_.35s_cubic-bezier(.2,.7,.2,1)_both] rounded-t-[2rem] bg-cream p-6 pb-[calc(24px+env(safe-area-inset-bottom,0px))] shadow-soft sm:rounded-[2rem] sm:pb-6">
         <span className="mx-auto mb-5 block h-1 w-10 rounded-full bg-line sm:hidden" />

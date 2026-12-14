@@ -3,9 +3,14 @@ export type PlanId = "monthly" | "lifetime";
 
 export type Plan = { id: PlanId; price: number; perDay?: number; period: "month" | "once" };
 
-/** Entry offer: pay €7, full access for 3 days, 100% refund if she doesn't love it. */
+/**
+ * Entry offer: the first month costs €7 (full access), then €19 a month. Cancel anytime.
+ * 100% refund if she asks within the first REFUND_DAYS days.
+ */
 export const TRIAL_PRICE = 7;
-export const TRIAL_DAYS = 3;
+export const REFUND_DAYS = 3;
+/** @deprecated kept for old imports: the refund window, in days */
+export const TRIAL_DAYS = REFUND_DAYS;
 
 /** Order bump (PDF) in the checkout */
 export const ORDER_BUMP_PRICE = 9;

@@ -8,6 +8,8 @@ import Checkout from "@/pages/Checkout";
 import Upgrade from "@/pages/Upgrade";
 import Welcome from "@/pages/Welcome";
 import AppHome from "@/pages/AppHome";
+import Demo from "@/pages/Demo";
+import Login from "@/pages/Login";
 
 /**
  * Funnel:  /  →  /analysis (skin analysis)  →  /result  →  /offer  →  /checkout  →  /upgrade  →  /welcome  →  /app
@@ -27,6 +29,8 @@ export default function App() {
         <Route path="/upgrade" element={<Upgrade />} />
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/app" element={<AppHome />} />
+        <Route path="/demo" element={<Demo />} />
+        <Route path="/login" element={<Login />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

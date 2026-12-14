@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Photo } from "@/components/ui/Media";
 import { Button } from "@/components/ui/Button";
 import { GotaGlow } from "@/components/ui/Logo";
@@ -7,7 +7,26 @@ import { pad } from "@/lib/urgency";
 import { useI18n } from "@/i18n";
 
 /** Full-screen routine: one real photo per step, a gentle timer, previous / next. */
-export function RoutinePlayer({ routine, onClose, onFinish }: { routine: Routine | null; onClose: () => void; onFinish: (r: Routine) => void }) {
+/** Soft chime at the end of each step (when sound is on). */
+function chime() {
+  try {
+    const ctx = new AudioContext();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.value = 880;
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+    o.connect(g).connect(ctx.destination);
+    o.start();
+    o.stop(ctx.currentTime + 1);
+  } catch {
+    /* no audio */
+  }
+}
+
+export function RoutinePlayer({ routine, onClose, onFinish, extra, sound = true }: { routine: Routine | null; onClose: () => void; onFinish: (r: Routine) => void; extra?: ReactNode; sound?: boolean }) {
   const { t } = useI18n();
   const [step, setStep] = useState(0);
   const [left, setLeft] = useState(0);
@@ -28,7 +47,14 @@ export function RoutinePlayer({ routine, onClose, onFinish }: { routine: Routine
 
   useEffect(() => {
     if (!routine || !running || finished) return;
-    const id = setInterval(() => setLeft((l) => Math.max(0, l - 1)), 1000);
+    const id = setInterval(
+      () =>
+        setLeft((l) => {
+          if (l === 1 && sound) chime();
+          return Math.max(0, l - 1);
+        }),
+      1000
+    );
     return () => clearInterval(id);
   }, [routine, running, finished, step]);
 
@@ -75,7 +101,8 @@ export function RoutinePlayer({ routine, onClose, onFinish }: { routine: Routine
             </span>
             <h2 className="mt-6 text-3xl">{t.player.doneTitle}</h2>
             <p className="mt-2 max-w-[28ch] text-muted">{t.player.doneText}</p>
-            <Button className="mt-8 w-full" onClick={onClose}>
+            {extra}
+            <Button variant={extra ? "ghost" : "primary"} className="mt-3 w-full" onClick={onClose}>
               {t.player.back}
             </Button>
           </div>

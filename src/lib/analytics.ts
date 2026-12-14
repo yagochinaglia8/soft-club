@@ -10,7 +10,8 @@ type FunnelEvent =
   | "initiate_checkout"
   | "purchase"
   | "upsell_accept"
-  | "upsell_decline";
+  | "upsell_decline"
+  | "downsell_demo";
 
 export function track(event: FunnelEvent, data: Record<string, unknown> = {}) {
   if (import.meta.env.DEV) console.info("[track]", event, data);

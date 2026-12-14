@@ -1,4 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Science, GlowRadar } from "@/components/funnel/Science";
+import { BenefitsPopup } from "@/components/funnel/BenefitsPopup";
+import { useExitIntent } from "@/components/funnel/ExitPopup";
 import { useFunnel } from "@/context/FunnelContext";
 import { FunnelLayout } from "@/components/layout/FunnelLayout";
 import { GotaGlow } from "@/components/ui/Logo";
@@ -68,6 +72,8 @@ function ResultView() {
   const { state } = useFunnel();
   const r = useMemo(() => computeResult(state.answers), [state.answers]);
   const name = state.name || t.result.fallbackName;
+  const navigate = useNavigate();
+  useExitIntent(true); // back button stays inside the funnel
   const monthly = PLANS[0];
   const opt = (id: string, value: string | undefined, fallback: string) =>
     (t.analysis.questions as Record<string, { options: Record<string, string> }>)[id].options[value ?? fallback] ?? "";
@@ -121,6 +127,24 @@ function ResultView() {
           <span className="absolute inset-y-0 left-0 origin-left animate-[grow_1.4s_ease-out_both] rounded-full bg-cream" style={{ width: `${r.score}%` }} />
         </div>
         <p className="mt-4 text-sm leading-relaxed text-cream/75">{fmt(t.result.scoreText, { gain: r.potential - r.score })}</p>
+      </Reveal>
+
+      {/* Extra CTA right after the score */}
+      <Button to="/offer" className="mt-5 w-full sm:w-auto">
+        {t.resultX.ctaMid} <Arrow />
+      </Button>
+
+      {/* Radar */}
+      <Reveal className="mt-6 rounded-[2rem] bg-white/80 p-6 sm:p-8">
+        <h2 className="text-2xl">{t.resultX.radarTitle}</h2>
+        <p className="mt-1 text-sm text-muted">{t.resultX.radarText}</p>
+        <div className="mt-4">
+          <GlowRadar dims={r.dims} labels={t.result.dims} />
+        </div>
+        <div className="mt-2 flex justify-center gap-5 text-xs text-muted">
+          <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-[#B7A6E3]" />{t.result.now}</span>
+          <span className="flex items-center gap-1.5"><i className="h-2.5 w-2.5 rounded-full border-2 border-dashed border-rose" />{t.result.potential}</span>
+        </div>
       </Reveal>
 
       {/* 3. Six dimensions */}
@@ -245,6 +269,8 @@ function ResultView() {
         </div>
       </Reveal>
 
+      <Science poorSleep={["lt5", "5to6"].includes(r.raw.sleepHours ?? "")} />
+
       {/* 9. Note from Soft */}
       <Reveal className="mt-10 rounded-[2rem] bg-lavender/80 p-6 sm:p-8">
         <span className="grid h-11 w-11 place-items-center rounded-full bg-white">
@@ -262,6 +288,7 @@ function ResultView() {
       <p className="mt-3 flex items-center gap-1.5 text-xs text-muted">
         <Icon name="heart" className="h-3.5 w-3.5" /> {t.result.ctaNote}
       </p>
+      <BenefitsPopup onGo={() => navigate("/offer")} />
     </div>
   );
 }

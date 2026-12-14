@@ -5,14 +5,31 @@ import { es } from "./locales/es";
 import { fr } from "./locales/fr";
 import { de } from "./locales/de";
 import { it } from "./locales/it";
+import { xEn, oEn, type XDict, type Overrides } from "./x/en";
+import { xPt, oPt } from "./x/pt";
+import { xEs, oEs } from "./x/es";
+import { xFr, oFr } from "./x/fr";
+import { xDe, oDe } from "./x/de";
+import { xIt, oIt } from "./x/it";
+
+export type FullDict = Dict & XDict;
+
+/** Deep merge: values in `o` replace the same keys in `base` (arrays are replaced whole). */
+function merge<T>(base: T, o: unknown): T {
+  if (!o || typeof o !== "object" || Array.isArray(o)) return (o ?? base) as T;
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [k, v] of Object.entries(o as Record<string, unknown>)) out[k] = merge((base as Record<string, unknown>)[k], v);
+  return out as T;
+}
+const build = (d: Dict, x: XDict, o: Overrides): FullDict => ({ ...merge(d, o), ...x });
 
 export const LOCALES = {
-  en: { label: "English", short: "EN", dict: en, intl: "en-IE" },
-  pt: { label: "Português", short: "PT", dict: pt, intl: "pt-PT" },
-  es: { label: "Español", short: "ES", dict: es, intl: "es-ES" },
-  fr: { label: "Français", short: "FR", dict: fr, intl: "fr-FR" },
-  de: { label: "Deutsch", short: "DE", dict: de, intl: "de-DE" },
-  it: { label: "Italiano", short: "IT", dict: it, intl: "it-IT" },
+  en: { label: "English", short: "EN", dict: build(en, xEn, oEn), intl: "en-IE" },
+  pt: { label: "Português", short: "PT", dict: build(pt, xPt, oPt), intl: "pt-PT" },
+  es: { label: "Español", short: "ES", dict: build(es, xEs, oEs), intl: "es-ES" },
+  fr: { label: "Français", short: "FR", dict: build(fr, xFr, oFr), intl: "fr-FR" },
+  de: { label: "Deutsch", short: "DE", dict: build(de, xDe, oDe), intl: "de-DE" },
+  it: { label: "Italiano", short: "IT", dict: build(it, xIt, oIt), intl: "it-IT" },
 } as const;
 
 export type Locale = keyof typeof LOCALES;
@@ -50,7 +67,7 @@ export function fmt(str: string, vars: Record<string, string | number>) {
 
 type Ctx = {
   locale: Locale;
-  t: Dict;
+  t: FullDict;
   setLocale: (l: Locale) => void;
   /** Formats euros the way the visitor’s language expects (€7 · 7 € · 7,00 €) */
   money: (value: number) => string;
